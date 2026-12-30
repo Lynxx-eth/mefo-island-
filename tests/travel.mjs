@@ -1,0 +1,3 @@
+const go=b=>`(async()=>{const m=mefo;document.getElementById('load').hidden=true;const sim=(s,x=0,z=0)=>{for(let i=0;i<s*60;i++)m.step(1/60,x,z)};${b}})()`;
+const vis=['sunkenJetty','caveMouth','cloudDock','pirateBeach','frostDock','hauntDock','raceGate','duneCamp','casinoIn','blackCamp','beach','redfangCamp','throneIn','keepOut'];
+export default [...vis.map(v=>go(`await m.travel('${v}');sim(1);m.draw();const i=m.renderer.info.memory;return '${v} '+m.zone.name+' '+m.hero.pos.toArray().map(v=>v.toFixed(1))+' war '+!!m.war+' tex '+i.textures+' geo '+i.geometries+' cls ['+document.body.className+'] fing '+m.hero.bone.fingR.quaternion.toArray().map(v=>v.toFixed(2))`))];

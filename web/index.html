@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MEFO World</title>
+<meta name="claude:search" content="Playable 3D browser game sample for MEFO World. Walk MEFO #3216 through Castle Island, MEFO Island with a race track and casino, Sunken City, Volcano Cave, Cloud World, Pirate Cove, Frost Peaks and Haunted Isle. Ride a gryphon and a dragon, drive a race car, dive with whales, find gold coins. Touch joystick and keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241036;--cream:#fff3dc;--violet:#4a2390;--gold:#f5bb45}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#5fa9c6;color:var(--cream);font:500 16px/1.35 Rubik,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+#top{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;pointer-events:none;background:rgba(36,16,54,.72);border-radius:14px;padding:6px 14px 6px 6px;max-width:min(calc(100vw - 206px),420px)}
+#top img{width:46px;height:46px;border-radius:10px;border:2px solid var(--gold);display:block;flex:none}
+#goal{margin:0;font-size:15px;font-weight:700;line-height:1.2}
+#count{margin:3px 0 0;font-size:14px;color:var(--gold);font-weight:700}
+button{font:700 15px/1.1 Rubik,system-ui,sans-serif;color:var(--cream);background:rgba(74,35,144,.88);border:2px solid var(--gold);border-radius:14px;min-height:48px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#side{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px}
+#side button{width:48px;padding:0;display:grid;place-items:center}
+#acts{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;grid-template-columns:1fr 1fr;width:196px}
+#jump{grid-column:1/3;min-height:66px;font-size:19px}
+#do{position:fixed;left:50%;bottom:calc(178px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:56px;padding:0 24px;font-size:18px;background:var(--gold);color:var(--ink);border-color:var(--cream);white-space:nowrap}
+#do:active{transform:translateX(-50%) scale(.95)}
+#pad{position:fixed;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(36,16,54,.36);border:3px solid rgba(255,243,220,.6);touch-action:none}
+#nub{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--cream);border:4px solid var(--violet)}
+#say{position:fixed;left:50%;top:22%;transform:translateX(-50%);margin:0;padding:14px 26px;border-radius:16px;background:rgba(36,16,54,.80);border:2px solid var(--gold);font-size:22px;font-weight:800;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;max-width:86vw;width:max-content}
+#say small{display:block;font-size:15px;font-weight:500;margin-top:4px}
+#keys{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);margin:0;font-size:14px;text-shadow:0 1px 4px rgba(10,20,50,.9);display:none;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){#pad{display:none}#do{bottom:120px}}
+@media (hover:hover) and (pointer:fine) and (min-width:1180px){#keys{display:block}}
+@media (max-height:480px){#do{bottom:calc(22px + env(safe-area-inset-bottom))}#say{top:12%}#pad{width:116px;height:116px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog{max-width:min(440px,90vw);max-height:80vh;overflow:auto;background:#2b1457;color:var(--cream);border:2px solid var(--gold);border-radius:18px;padding:22px;touch-action:pan-y}
+dialog::backdrop{background:rgba(13,7,22,.6)}
+dialog h2{margin:0;font-size:22px}
+#map{width:min(760px,94vw,max(320px,calc((92dvh - 236px)*1.78)));max-width:none;max-height:92vh;padding:16px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.head button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}
+#chartpic{position:relative;border-radius:12px;overflow:hidden}
+#chartpic img{width:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;min-height:0;padding:0;border-radius:50%;font-size:15px;background:var(--gold);color:var(--ink);border:2px solid var(--cream)}
+.pin:active{transform:translate(-50%,-50%) scale(.92)}
+#stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin:12px 0}
+#stops button{display:flex;align-items:center;gap:9px;text-align:left;padding:0 10px}
+#stops b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:14px}
+#stops .here{background:rgba(245,187,69,.22)}
+summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--gold)}
+dialog ul{margin:0 0 12px;padding-left:18px;display:grid;gap:8px;font-size:15px}
+dialog p{font-size:15px;margin:0 0 16px}
+dialog a{color:var(--gold)}
+#fade{position:fixed;inset:0;background:#0d0716;opacity:0;pointer-events:none;transition:opacity .28s;display:grid;place-content:center;font-weight:700;font-size:18px;text-align:center}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#2b1457;text-align:center;padding:24px;transition:opacity .6s}
+#load img{width:124px;height:124px;border-radius:20px;border:4px solid var(--gold)}
+#load h1{margin:0;font-size:32px;font-weight:800;line-height:1.05}
+#bar{width:230px;height:14px;border-radius:9px;background:rgba(255,243,220,.2);overflow:hidden}
+#fill{height:100%;width:3%;background:var(--gold);border-radius:9px}
+#load p{margin:0;max-width:300px}
+/* driving */
+#quick{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(80px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);border-color:var(--cream)}
+#purse{margin:0 0 0 6px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px}
+#purse::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #b77a13}
+#car,#racehud,#garage,#board{display:none}
+.driving #car{display:block}.racing #racehud:not([hidden]){display:block}
+.driving #pad,.driving #acts,.driving #keys,.driving #quick,.racing #top,.racing #chart,.racing #home,.picking #top,.picking #side,.picking #car,.racing.driving #do{display:none!important}
+#car>*{position:fixed;touch-action:none}
+#steer{left:calc(16px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:min(196px,44vw);height:104px;border-radius:52px;background:rgba(36,16,54,.42);border:3px solid rgba(255,243,220,.6);display:flex;justify-content:space-between;align-items:center;padding:0 14px}
+#steer svg{width:34px;height:34px;stroke-width:3;opacity:.85;pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:var(--cream);border:4px solid var(--violet);pointer-events:none}
+#car .rd{border-radius:50%;padding:0;display:grid;place-items:center;font-size:15px;min-height:0}
+#gas{right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:98px;height:98px;background:rgba(24,128,72,.92)!important;font-size:19px!important}
+#brake{right:calc(124px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:66px;height:66px;background:rgba(168,30,44,.92)!important;font-size:14px!important}
+#drift{right:calc(108px + env(safe-area-inset-right));bottom:calc(94px + env(safe-area-inset-bottom));width:74px;height:74px}
+#meter{--m:.3;right:calc(20px + env(safe-area-inset-right));bottom:calc(130px + env(safe-area-inset-bottom));width:78px;height:78px;border:0!important;background:conic-gradient(var(--gold) calc(var(--m)*360deg),rgba(36,16,54,.7) 0)!important}
+#meter span{width:62px;height:62px;border-radius:50%;background:var(--violet);display:grid;place-items:center;font-size:14px}
+#meter.hot span{background:#d2500e}
+#car .dn{transform:scale(.93);filter:brightness(1.25)}
+#dash{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;text-align:center;font-weight:800;font-size:40px;line-height:.9;text-shadow:0 2px 8px rgba(10,6,24,.75);pointer-events:none;font-variant-numeric:tabular-nums}
+#dash small{display:block;font-size:14px;font-weight:700;margin-top:5px}
+#dkeys{left:50%;bottom:14px;transform:translateX(-50%);margin:0;font-size:14px;white-space:nowrap;text-shadow:0 1px 4px rgba(10,20,50,.9);display:none}
+#racehud>*{position:fixed}
+#rank{left:calc(14px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));margin:0;text-shadow:0 2px 8px rgba(10,6,24,.7);line-height:1}
+#rank b{font-size:64px;font-weight:800;letter-spacing:-2px}#rank sup{font-size:24px;font-weight:800;color:var(--gold);margin-left:3px;vertical-align:28px}
+#rank div{font-size:17px;font-weight:700;margin-top:2px}#rank #time{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+#mini{left:auto;bottom:auto;right:calc(12px + env(safe-area-inset-right));top:calc(68px + env(safe-area-inset-top));width:132px;height:132px;pointer-events:none}
+#quit,#fix{top:calc(12px + env(safe-area-inset-top));width:48px;padding:0;display:grid;place-items:center}
+#quit{right:calc(68px + env(safe-area-inset-right))}#fix{right:calc(124px + env(safe-area-inset-right))}
+.driving:not(.racing) #fix{top:calc(68px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
+#item{left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);width:76px;height:76px;border-radius:20px;padding:0;display:grid;place-items:center;border-width:3px}
+#item svg{width:44px;height:44px;stroke-width:2.4;color:var(--gold)}#item:disabled{visibility:hidden}#item:not(:disabled){animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 7px rgba(245,187,69,.35)}}
+#big{position:fixed;left:50%;top:34%;margin:0;font-size:min(34vw,170px);font-weight:800;line-height:1;color:var(--gold);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+#big.pop{animation:pop .95s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.86)}}
+#garage,#board{position:fixed;background:rgba(43,20,87,.94);border:2px solid var(--gold);border-radius:20px;padding:18px}
+#garage:not([hidden]),#board:not([hidden]){display:block}
+#garage{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 24px))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row h2{margin:0;font-size:26px;text-align:center}.row p{margin:2px 0 0;font-size:15px;text-align:center}
+.sq{width:52px;padding:0;display:grid;place-items:center;flex:none}
+#garage dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:14px 0;align-items:center;font-size:15px}
+#garage dt{font-weight:700}#garage dd{margin:0;height:12px;border-radius:7px;background:rgba(255,243,220,.18);overflow:hidden}
+#garage dd i{display:block;height:100%;background:var(--gold);border-radius:7px;transition:width .25s}
+#garage label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}#garage input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.main{background:var(--gold);color:var(--ink);border-color:var(--cream);min-height:56px;font-size:18px}
+#board{left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto}
+#board h2{margin:0 0 4px;font-size:25px}#board p{margin:0;font-size:16px}#won{color:var(--gold);font-weight:800;font-size:22px!important}
+#ranks{list-style:none;margin:12px 0;padding:0;display:grid;gap:5px}
+#ranks li{display:flex;gap:12px;align-items:center;padding:7px 12px;border-radius:10px;background:rgba(255,243,220,.08);font-size:16px}
+#ranks .me{background:var(--gold);color:var(--ink);font-weight:800}#ranks b{width:18px}#ranks i{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){#steer,#gas,#brake,#drift{display:none!important}#meter{bottom:24px;pointer-events:none}#dash{left:auto;right:118px;bottom:36px;transform:none}#dkeys{display:block}}
+@media (max-width:899px){#dkeys{display:none}}
+@media (min-width:900px){#garage{left:28px;bottom:28px;transform:none}}
+@media (max-width:380px) and (pointer:coarse){#steer{width:37vw;left:calc(12px + env(safe-area-inset-left));padding:0 8px}#gas{right:12px;width:86px;height:86px;font-size:17px!important}#brake{right:104px;width:60px;height:60px;font-size:13px!important}#drift{right:92px;bottom:calc(86px + env(safe-area-inset-bottom));width:68px;height:68px}#meter{right:12px;bottom:calc(114px + env(safe-area-inset-bottom))}}
+@media (max-height:430px){#mini{transform:scale(.78);transform-origin:top right}}
+@media (orientation:portrait) and (pointer:coarse){#dash{left:calc(18px + env(safe-area-inset-left));bottom:calc(142px + env(safe-area-inset-bottom));transform:none;text-align:left;font-size:34px}.racing #dash{bottom:auto;top:calc(122px + env(safe-area-inset-top))}#item{top:auto;left:calc(16px + env(safe-area-inset-left));bottom:calc(142px + env(safe-area-inset-bottom));transform:none}}
+@media (max-height:480px){#garage{left:auto;right:12px;top:12px;bottom:12px;transform:none;width:330px;overflow:auto;padding:12px 16px}#garage dl{margin:8px 0;gap:6px 12px}#mini{width:104px;height:104px}#rank b{font-size:50px}#big{font-size:120px}#ranks li{padding:4px 12px}}
+/* castle wars */
+#fight,#warhud,#result{display:none}
+#warhud:not([hidden]){display:block}.war #fight{display:block}
+.war #top{max-width:min(calc(100vw - 146px),420px)}.war #count{display:none}
+.war #acts,.war #keys,.war #purse,.war #home{display:none!important}
+#fight>*,#warhud>*{position:fixed}#fight button{touch-action:none}
+#fight .rd{border-radius:50%;padding:0;display:grid;place-items:center;min-height:0;font-size:15px}
+#atk{right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:100px;height:100px;font-size:19px!important;background:rgba(168,30,44,.92)}
+#blk{right:calc(126px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:72px;height:72px}
+#dge{right:calc(112px + env(safe-area-inset-right));bottom:calc(98px + env(safe-area-inset-bottom));width:72px;height:72px}
+#bow{right:calc(24px + env(safe-area-inset-right));bottom:calc(132px + env(safe-area-inset-bottom));width:72px;height:72px}
+#fight .dn{transform:scale(.93);filter:brightness(1.3)}
+#order{left:calc(16px + env(safe-area-inset-left));bottom:calc(172px + env(safe-area-inset-bottom));background:var(--gold);color:var(--ink);border-color:var(--cream)}
+#fkeys{display:none;left:50%;bottom:14px;transform:translateX(-50%);margin:0;font-size:15px;text-shadow:0 1px 5px rgba(10,6,24,.9);white-space:nowrap}
+#life{left:calc(12px + env(safe-area-inset-left));top:calc(84px + env(safe-area-inset-top));width:190px}
+.bar{height:16px;border-radius:9px;background:rgba(20,10,34,.78);border:2px solid rgba(255,243,220,.75);overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#59c84a;transition:width .16s}.bar i.low{background:#e8402c}
+#lives{display:flex;gap:5px;margin:7px 0 0}#lives svg{width:22px;height:22px;fill:var(--gold);stroke:var(--ink);stroke-width:1.5}#lives .off{opacity:.25}
+#sides{margin:6px 0 0;font-size:16px;font-weight:700;text-shadow:0 1px 5px rgba(10,6,24,.9)}#sides b{font-size:20px}#sides .a{color:#c9a9ff}#sides .b{color:#ffb39f}
+#boss{left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);width:min(380px,44vw);text-align:center;font-weight:800;font-size:17px;text-shadow:0 2px 6px rgba(10,6,24,.85)}#boss .bar{margin-top:5px}#boss i{background:#d8341f}
+#hurt{inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(190,12,12,.62))}
+#result:not([hidden]){display:block}
+#result{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(400px,calc(100vw - 24px));background:rgba(43,20,87,.95);border:2px solid var(--gold);border-radius:20px;padding:20px}
+#result h2{margin:0 0 4px;font-size:26px}#result p{margin:0 0 14px;font-size:16px;line-height:1.45}#rg{color:var(--gold);font-weight:800;font-size:22px!important;margin:0 0 8px!important}
+#wars{width:min(560px,94vw);max-width:none;max-height:92dvh;overflow:auto;padding:16px}
+#wars h3{margin:16px 0 8px;font-size:18px}#wars .k{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,243,220,.08);margin-bottom:8px}
+#wars .k svg{width:38px;height:46px;stroke:none}#wars .k b{font-size:17px;display:block}#wars .k span{font-size:15px}#wars .k button{min-width:112px}#wars .h button{min-width:128px}#wars .h b{min-width:28px;text-align:right}
+#wars .h{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:6px 0;font-size:16px}#wars .h b{font-variant-numeric:tabular-nums}
+#wars .cash{display:flex;align-items:center;gap:7px;font-weight:800;margin:0}#wars .cash::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #b77a13}
+body:has(#result:not([hidden])) #fight{display:none}
+@media (hover:hover) and (pointer:fine){.war #fight .rd{display:none}.war #order{bottom:24px;left:24px}.war #fkeys{display:block}}
+@media (max-width:760px){#boss{top:calc(142px + env(safe-area-inset-top));width:min(300px,64vw);left:auto;right:calc(12px + env(safe-area-inset-right));transform:none;width:44vw}#fkeys{display:none!important}}
+@media (max-width:380px){#wars .k{gap:4px 9px;padding:10px 9px}#wars .k svg{width:28px;height:36px}#wars .k button{min-width:84px;padding:0 8px}}
+@media (max-width:380px) and (pointer:coarse){#atk{width:88px;height:88px;right:12px}#blk{right:106px;width:64px;height:64px}#dge{right:96px;bottom:86px;width:66px;height:66px}#bow{right:16px;bottom:116px;width:66px;height:66px}}
+@media (max-height:430px){#life{top:74px}#order{bottom:148px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Castle Island, a 3D world you walk around as MEFO 3216"></canvas>
+<div id="top"><img src="nft.jpg" alt="MEFO 3216"><div><p id="goal" role="status">Castle Island</p><p id="count"></p></div><p id="purse" aria-label="Gold"><span id="gold">0</span></p></div>
+<div id="side"><button id="snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg></button><button id="chart" aria-label="World map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button><button id="home" aria-label="Back to the beach"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v5h5"/></svg></button></div>
+<div id="pad" aria-hidden="true"><div id="nub"></div></div>
+<div id="acts"><button id="jump">Jump</button><button id="wave">Wave</button><button id="dance">Dance</button></div>
+<button id="do" hidden></button>
+<p id="keys">WASD or arrows to move, Shift to walk, Space to jump or go up, C to go down, E to use things, M for the map</p>
+<dialog id="map"><div class="head"><h2>Where to?</h2><form method="dialog"><button aria-label="Close the map"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></div><div id="chartpic"><img src="map.jpg" alt="Map of MEFO World"></div><div id="stops"></div><details><summary>Credits</summary><ul><li><a href="https://sketchfab.com/3d-models/medieval-fantasy-bridge-with-two-watchtowers-c206ba27c269418dadd67415900960fa" target="_blank" rel="noopener">Medieval Fantasy Bridge with two Watchtowers</a> by <a href="https://sketchfab.com/Sereib" target="_blank" rel="noopener">Sereib</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/pack-of-old-towers-in-ruins-f213359c6cbb4c29bf8880764faa0fb8" target="_blank" rel="noopener">Pack of old towers in ruins</a> by <a href="https://sketchfab.com/taz83" target="_blank" rel="noopener">JB3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/throne-room-247c37e6a9694ae891398911876f0c14" target="_blank" rel="noopener">Throne Room</a> by <a href="https://sketchfab.com/UgurYksk" target="_blank" rel="noopener">Uğur Yakışık</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/the-king-s-hall-d18155613363445b9b68c0c67196d98d" target="_blank" rel="noopener">The King´s Hall</a> by <a href="https://sketchfab.com/SkoklosterCastle" target="_blank" rel="noopener">Skokloster Castle (Skoklosters slott)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/empty-temple-1cb5bcd8cd0745d3ae7934816d0af72a" target="_blank" rel="noopener">Empty Temple</a> by <a href="https://sketchfab.com/frankestudios71" target="_blank" rel="noopener">Kelisei Ventura</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/classical-greco-roman-columns-atlantis-edition-0a463e5accfe4562941a6d7817cb74bd" target="_blank" rel="noopener">Classical greco-roman Columns - Atlantis Edition</a> by <a href="https://sketchfab.com/oneironauticus" target="_blank" rel="noopener">Samuel Francis Johnson (Oneironauticus)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/soft-coral-set-256355f15fcb4095af17b75ae572bff0" target="_blank" rel="noopener">Soft Coral Set</a> by <a href="https://sketchfab.com/Kanna-nakajima" target="_blank" rel="noopener">Kanna-Nakajima</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/chest-fantasy-4b42a654f547410783624bc1a7216e5c" target="_blank" rel="noopener">Chest &gt; Fantasy</a> by <a href="https://sketchfab.com/anantastore" target="_blank" rel="noopener">Ananta Store</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/blue-whale-textured-d24d19021c724c3a9134eebcb76b0e0f" target="_blank" rel="noopener">Blue Whale - Textured</a> by <a href="https://sketchfab.com/ostapblendercg" target="_blank" rel="noopener">Bohdan Lvov</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/jellyfish-d06a5a553fe641ab92f720527b2278f3" target="_blank" rel="noopener">jellyfish</a> by <a href="https://sketchfab.com/yanix" target="_blank" rel="noopener">yanix</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/koi-fish-236859b809984f52b70c94fd040b9c59" target="_blank" rel="noopener">Koi Fish</a> by <a href="https://sketchfab.com/7plus" target="_blank" rel="noopener">7PLUS</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/betta-splendens-f4eeb7f50ad24873842bd954ad27d23b" target="_blank" rel="noopener">Betta Splendens</a> by <a href="https://sketchfab.com/VapTor" target="_blank" rel="noopener">BlueMesh</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/tosakin-goldfish-b2f0681c1e2145bcb0289f03ed75ea37" target="_blank" rel="noopener">Tosakin goldfish</a> by <a href="https://sketchfab.com/somitsu" target="_blank" rel="noopener">somitsu</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/stylized-crystal-0a0c75dab0844e7fa5b299d4af858bec" target="_blank" rel="noopener">Stylized Crystal</a> by <a href="https://sketchfab.com/lowlypoly" target="_blank" rel="noopener">LowlyPoly</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/dragon-flying-78f809b98bbe426e94d4024dc894b206" target="_blank" rel="noopener">Dragon flying</a> by <a href="https://sketchfab.com/norberto3d" target="_blank" rel="noopener">NORBERTO-3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/magic-portal-50f5030139de4d94a5adcfe90c0ba1ac" target="_blank" rel="noopener">Magic Portal</a> by <a href="https://sketchfab.com/SGTorresJ" target="_blank" rel="noopener">SGTorresJ</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/floating-castle-1e157bab3a4042eb834ca07d73aa28ce" target="_blank" rel="noopener">Floating Castle</a> by <a href="https://sketchfab.com/shahriyarshahrabi" target="_blank" rel="noopener">Shahriar Shahrabi</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/majestic-multi-colored-gryphon-beast-e281b78d2da14d82b633790e0ba70400" target="_blank" rel="noopener">Majestic Multi-Colored Gryphon Beast</a> by <a href="https://sketchfab.com/s8819296" target="_blank" rel="noopener">Pigcraft</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/phoenix-bird-844ba0cf144a413ea92c779f18912042" target="_blank" rel="noopener">phoenix bird</a> by <a href="https://sketchfab.com/norberto3d" target="_blank" rel="noopener">NORBERTO-3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/pirate-ship-rigged-f78e4e29b78c422b8db540459882e601" target="_blank" rel="noopener">Pirate ship (Rigged)</a> by <a href="https://sketchfab.com/sunflowerkesu" target="_blank" rel="noopener">TIG</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/ship-cannon-71d9f61a3abe413b8ab8b9eca9879900" target="_blank" rel="noopener">Ship cannon</a> by <a href="https://sketchfab.com/alexxx_xarchenko" target="_blank" rel="noopener">alexxx_xarchenko</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/snow-mountain-e84a8e5edb2040c591be36350e2536f5" target="_blank" rel="noopener">Snow Mountain</a> by <a href="https://sketchfab.com/hkp941111" target="_blank" rel="noopener">hkp941111</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/halloween-graveyard-pack-9d2ba5dfc9ec401b87e88fd121bc249c" target="_blank" rel="noopener">Halloween graveyard pack</a> by <a href="https://sketchfab.com/rudolfs" target="_blank" rel="noopener">rudolfs</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/scanned-angel-statue-collection-8ac9f760bc7e4931a491d56a57986199" target="_blank" rel="noopener">Scanned Angel Statue Collection</a> by <a href="https://sketchfab.com/thats_cool_jack" target="_blank" rel="noopener">That&#x27;s Cool Jack</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/roulette-table-18a27b0e326644a0b47887d07e0d0f99" target="_blank" rel="noopener">Roulette Table</a> by <a href="https://sketchfab.com/Robilben" target="_blank" rel="noopener">Robilben</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/slot-machine-a0804f3975964221b9332af15f0beda5" target="_blank" rel="noopener">Slot Machine</a> by <a href="https://sketchfab.com/carlin.chu" target="_blank" rel="noopener">carlin.chu</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li><li><a href="https://sketchfab.com/3d-models/low-poly-spinning-wheel-0798373d98b8424886d50bebda9a0dd0" target="_blank" rel="noopener">Low Poly Spinning Wheel</a> by <a href="https://sketchfab.com/ozcanburak8" target="_blank" rel="noopener">Burak Özcan</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made lighter and relit for the game</li></ul><p>Built with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> and <a href="https://github.com/gkjohnson/three-mesh-bvh" target="_blank" rel="noopener">three-mesh-bvh</a>, MIT licence. MEFO #3216 artwork belongs to MEFO.</p></details></dialog>
+<button id="quick" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>Race</button>
+<div id="car"><div id="steer" aria-label="Steer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><div id="knob"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><button id="brake" class="rd">Brake</button><button id="drift" class="rd">Drift</button><button id="meter" class="rd"><span>Boost</span></button><button id="gas" class="rd">Gas</button><button id="fix" aria-label="Put me back on the road"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5"/></svg></button><p id="dash"><span id="kmh">0</span><small>km/h</small></p><p id="dkeys">W gas, S brake, A and D steer, Space drift, Shift boost, E power-up, R back on the road</p></div>
+<div id="racehud" hidden><div id="rank"><b id="pos">6</b><sup id="ord">th</sup><div id="lapn">Lap 1 of 3</div><div id="time">0:00.0</div></div><canvas id="mini" aria-hidden="true"></canvas><button id="quit" aria-label="Leave the race"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="item" disabled aria-label="No power-up yet"></button></div>
+<p id="big" role="status"></p>
+<section id="garage" hidden aria-label="Choose your buggy"><div class="row"><button id="prev" class="sq" aria-label="Previous buggy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="carname">Royal</h2><p id="carline"></p></div><button id="next" class="sq" aria-label="Next buggy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><dl><dt>Speed</dt><dd><i id="b1"></i></dd><dt>Pick-up</dt><dd><i id="b2"></i></dd><dt>Grip</dt><dd><i id="b3"></i></dd></dl><label><input type="checkbox" id="auto">Auto gas, so I only steer, brake and drift</label><div class="two"><button id="nogo">Leave</button><button id="go" class="main">Start the race</button></div></section>
+<section id="board" hidden aria-label="Race result"><h2 id="bt"></h2><p id="won"></p><p id="lapbest"></p><ol id="ranks"></ol><div class="two"><button id="leave">Leave</button><button id="again" class="main">Race again</button></div></section>
+<div id="fight"><button id="order">Follow me</button><button id="blk" class="rd">Block</button><button id="dge" class="rd">Dodge</button><button id="bow" class="rd">Bow</button><button id="atk" class="rd">Attack</button><p id="fkeys">Click attack, right click block, F dodge, Q bow, G call your soldiers</p></div>
+<div id="warhud" hidden><div id="hurt"></div><div id="life"><div class="bar" role="img" aria-label="Your health"><i id="hpf"></i></div><p id="lives" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7l5 4 4-7 4 7 5-4v11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7l5 4 4-7 4 7 5-4v11z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7l5 4 4-7 4 7 5-4v11z"/></svg></p><p id="sides"><span class="a"><b id="mine">0</b> yours</span> against <span class="b"><b id="foes">0</b></span></p></div><div id="boss" hidden><span id="bossn"></span><div class="bar"><i id="bossf"></i></div></div></div>
+<section id="result" hidden aria-label="Battle result"><h2 id="rt"></h2><p id="rg"></p><p id="rl"></p><div class="two"><button id="ra">Look around</button><button id="rh" class="main">Sail home</button></div></section>
+<dialog id="wars"><div class="head"><h2>Castle wars</h2><form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></div><p class="cash"><span id="cash">0</span> gold</p><h3>Your army</h3><p id="have"></p><div id="hire"></div><h3>Rival castles</h3><div id="foe"></div></dialog>
+<p id="say"></p>
+<div id="fade"></div>
+<div id="load"><img src="nft.jpg" alt=""><h1>MEFO World</h1><p id="msg">Building the island</p><div id="bar"><div id="fill"></div></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/","three-mesh-bvh":"./lib/three-mesh-bvh.module.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
