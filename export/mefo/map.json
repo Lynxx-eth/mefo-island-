@@ -1,0 +1,287 @@
+{
+ "map": "mefo",
+ "title": "MEFO Island",
+ "about": "Race track, grandstand and casino",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 412940,
+ "spawns": {
+  "mefoDock": {
+   "x": 0,
+   "y": 2.8,
+   "z": 96,
+   "heading": 3.141592653589793
+  },
+  "casinoOut": {
+   "x": 0,
+   "y": 2.900068759918213,
+   "z": 70.5,
+   "heading": 0
+  },
+  "raceGate": {
+   "x": -33,
+   "y": 2.900068759918213,
+   "z": 34,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 2.8,
+   "z": 111,
+   "r": 3,
+   "label": "Set sail",
+   "to": null
+  },
+  {
+   "x": 0,
+   "y": 2.9,
+   "z": 68.4,
+   "r": 2.6,
+   "label": "Enter the casino",
+   "to": {
+    "map": "casino",
+    "spawn": "casinoIn"
+   }
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffe9cc"
+ },
+ "fog": {
+  "color": "#a9cfd8",
+  "near": 90,
+  "far": 780
+ },
+ "sky": null,
+ "rules": {
+  "name": "Golden Lap",
+  "story": "Two laps, fourteen golden rings and no brakes. Miss a ring and it does not count.",
+  "players": "1 to 6, a race",
+  "time": 300,
+  "lives": 3,
+  "medals": [
+   85,
+   130
+  ],
+  "win": "You take the golden lap.",
+  "how": [
+   "Go through the golden rings in order. The bright one is next.",
+   "Two full laps end the race.",
+   "Works for anything that moves: cars, boards, gliders or a flying camera.",
+   "Each racer keeps their own ring count, so nobody can cut a corner."
+  ],
+  "goals": [
+   {
+    "type": "gates",
+    "say": "Race through the rings",
+    "laps": 2,
+    "r": 6.8,
+    "color": "#ffc83a",
+    "at": [
+     [
+      -40,
+      7.1,
+      11.8
+     ],
+     [
+      -99.5,
+      7.1,
+      -2.1
+     ],
+     [
+      -125.6,
+      7.4,
+      -54.6
+     ],
+     [
+      -98.1,
+      10.3,
+      -107.8
+     ],
+     [
+      -40.7,
+      14.6,
+      -122.5
+     ],
+     [
+      3.7,
+      15.1,
+      -76.1
+     ],
+     [
+      -24.3,
+      10.9,
+      -30
+     ],
+     [
+      -59.3,
+      7.8,
+      -59.2
+     ],
+     [
+      -10.9,
+      7.2,
+      -92.8
+     ],
+     [
+      26.4,
+      7.4,
+      -107.4
+     ],
+     [
+      108.9,
+      9.3,
+      -106.6
+     ],
+     [
+      110,
+      10.6,
+      -53.7
+     ],
+     [
+      76.8,
+      8.4,
+      -8.6
+     ],
+     [
+      30,
+      7.1,
+      13.9
+     ]
+    ]
+   }
+  ],
+  "hazards": []
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    17,
+    126
+   ],
+   "look": [
+    0,
+    9,
+    60
+   ]
+  },
+  {
+   "from": [
+    -52,
+    20,
+    62
+   ],
+   "look": [
+    0,
+    9,
+    55
+   ]
+  },
+  {
+   "from": [
+    -6,
+    22,
+    32
+   ],
+   "look": [
+    40,
+    4,
+    12
+   ]
+  },
+  {
+   "from": [
+    52,
+    16,
+    -2
+   ],
+   "look": [
+    110,
+    6,
+    -60
+   ]
+  },
+  {
+   "from": [
+    92,
+    20,
+    -92
+   ],
+   "look": [
+    60,
+    5,
+    -116
+   ]
+  },
+  {
+   "from": [
+    22,
+    24,
+    -132
+   ],
+   "look": [
+    -30,
+    11,
+    -119
+   ]
+  },
+  {
+   "from": [
+    -52,
+    28,
+    -92
+   ],
+   "look": [
+    -50,
+    6,
+    -50
+   ]
+  },
+  {
+   "from": [
+    -112,
+    20,
+    -62
+   ],
+   "look": [
+    -60,
+    7,
+    -30
+   ]
+  },
+  {
+   "from": [
+    -72,
+    18,
+    34
+   ],
+   "look": [
+    0,
+    5,
+    14
+   ]
+  },
+  {
+   "from": [
+    -30,
+    12,
+    94
+   ],
+   "look": [
+    0,
+    9,
+    60
+   ]
+  }
+ ]
+}

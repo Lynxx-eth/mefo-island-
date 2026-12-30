@@ -4,7 +4,7 @@ from cy import *; import bmesh; from fort import Fort; from stones import openne
 from PIL import Image, ImageFilter
 G='/home/claude/mefo/game/'; T0=time.time(); log=lambda *a:print(f'[{time.time()-T0:.0f}s]',*a,flush=True)
 SUNB=Vector((-.52,-.69,.50)).normalized(); FAST='-f' in sys.argv
-COL=dict(stone='#c9bba2',trim='#a8977e',roof='#4a2c96',wood='#6b4527',gold='#f0b43a',sign='#f0b43a',glow='#ffc070',dark='#120d0a',flag='#5b2cc4',banner='#5b2cc4',iron='#2a2a2e',cloth='#7a3bd0',hedge='#3c6626',white='#d8d4cc',snow='#e8f0f8',ice='#7fc4dc',rock='#6e655a',black='#0c0c10',paint='#6a2be0',asphalt='#2c2d32',concrete='#a9a49c',steel='#c8ccd4',felt='#0c6b3e',red='#a01828')
+COL=dict(cave='#5d5659',stone='#c9bba2',trim='#a8977e',roof='#4a2c96',wood='#6b4527',gold='#f0b43a',sign='#f0b43a',glow='#ffc070',dark='#120d0a',flag='#5b2cc4',banner='#5b2cc4',iron='#2a2a2e',cloth='#7a3bd0',hedge='#3c6626',white='#d8d4cc',snow='#e8f0f8',ice='#7fc4dc',rock='#6e655a',black='#0c0c10',paint='#6a2be0',asphalt='#2c2d32',concrete='#a9a49c',steel='#c8ccd4',felt='#0c6b3e',red='#a01828')
 def pymesh(n,V,F,mat=None,uv=None,smooth=None):
     m=D.meshes.new(n); m.from_pydata(V,[],F)
     if uv is not None: l=m.uv_layers.new(name='UVMap'); li=np.empty(len(m.loops),'i'); m.loops.foreach_get('vertex_index',li); l.data.foreach_set('uv',np.asarray(uv,'f')[li].ravel())
@@ -32,6 +32,12 @@ class Zone:
         if keep is not None: c=v[f].mean(1); k&=keep(c[:,0],c[:,1],c[:,2])
         o=pymesh('land',v.tolist(),f[k].tolist(),s.gm,smooth=[True]*int(k.sum())); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[q for q in bm.verts if not q.link_faces],context='VERTS'); bm.to_mesh(o.data); bm.free(); sel(o); d=o.modifiers.new('d','DECIMATE'); d.ratio=ratio; bpy.ops.object.modifier_apply(modifier='d')
         co=np.empty(len(o.data.vertices)*3,'f'); o.data.vertices.foreach_get('co',co); co=co.reshape(-1,3); l=o.data.uv_layers.new(name='UVMap'); li=np.empty(len(o.data.loops),'i'); o.data.loops.foreach_get('vertex_index',li); l.data.foreach_set('uv',(np.c_[(co[:,0]-s.cx)/s.size+.5,(co[:,1]-s.cy)/s.size+.5])[li].astype('f').ravel()); s.ground=o; log('land tris',sum(len(p.vertices)-2 for p in o.data.polygons)); return o
+    def rough(s,amp=.9,steep=.80,scale=.32,out=.25):
+        # real relief on the walls: ledges, cracks and bulges, pushed into the rock so nobody walks through them
+        m=s.ground.data; n=len(m.vertices); co=np.empty(n*3,'f'); m.vertices.foreach_get('co',co); no=np.empty(n*3,'f'); m.vertices.foreach_get('normal',no); co=co.reshape(-1,3); no=no.reshape(-1,3); k=np.clip((steep-no[:,2])/.22,0,1); d=np.zeros(n,'f')
+        for i in np.nonzero(k>.01)[0]:
+            x,y,q=map(float,co[i]); a=mn.fractal(Vector((x*scale,y*scale,q*scale*.8)),1,2,5); w=x*.10+y*.08+.8*mn.noise(Vector((x*.12,y*.12,q*.1))); t=(q*.42+w)%1; st=min(t/.22,1)*(1-max(0,(t-.80)/.20)); c=abs(mn.noise(Vector((x*.55,y*.55,q*.16+7)))); d[i]=min(out,a*.95*amp-.55*amp+st*.55*amp-max(0,.10-c)*5.*amp)
+        s.wallmove=(k*d); h_=no.copy(); h_[:,2]*=.35; co+=h_*(k*d)[:,None]; m.vertices.foreach_set('co',co.ravel()); m.update(); s.place['walls']=1; log('walls roughened',int((k>.01).sum()))
     def model(s,name,size,loc,rot=0,axis='max',tris=None,solid=True,drop=(),keep=None,tilt=(0,0),frame=1,ground=True,tex=None,sink=0,rename=None):
         e=put(name,size,(loc[0],loc[1],loc[2]-sink),rot,axis,drop=drop,keep=keep,tilt=tilt,frame=frame,ground=ground); obs=[]
         for n in e['obs']:
@@ -188,16 +194,16 @@ class Zone:
             if lights: lights()
             sc.cycles.max_bounces=4; a=img(s.ground,'DIFFUSE',fullspp)[...,:3]
             import cv2; a=cv2.bilateralFilter(np.ascontiguousarray(a),7,.35,2.); Image.fromarray((np.clip(a/scale,0,1)**.5*255).astype('u1')).save(s.out+'land_lm.jpg',quality=91,subsampling=0); log('ground light',np.percentile(a,[50,95]))
-            for o in allo: setc(o,np.clip(vc(o,'DIFFUSE',fullspp)[:,:3]/scale,0,1)**.5)
+            for o in allo+([s.ground] if s.place.get('walls') else []): setc(o,np.clip(vc(o,'DIFFUSE',fullspp)[:,:3]/scale,0,1)**.5)
         else:
             sh=img(s.ground,'SHADOW',sunspp)[...,0]; ao=img(s.ground,'AO',aospp)[...,0]; Image.fromarray((np.stack([sh.clip(0,1),ao.clip(0,1),sh*0],-1)*255).astype('u1')).filter(ImageFilter.GaussianBlur(.7)).save(s.out+'land_lm.jpg',quality=90,subsampling=0); log('ground light')
-            for o in allo: a=vc(o,'SHADOW',sunspp*2)[:,0]; b=vc(o,'AO',aospp*2)[:,0]; setc(o,np.c_[a,b,a*0])
+            for o in allo+([s.ground] if s.place.get('walls') else []): a=vc(o,'SHADOW',sunspp*2)[:,0]; b=vc(o,'AO',aospp*2)[:,0]; setc(o,np.c_[a,b,a*0])
         log('light done')
         s.place['trees']=s.TR; s.place['torches']=[[round(k,2) for k in t] for t in s.F.torch]; json.dump(s.place,open(s.out+'place.json','w'))
         for m in D.materials:
             if m.node_tree and m.node_tree.nodes.get('BK'): m.node_tree.nodes.remove(m.node_tree.nodes['BK'])
         def ex(obs,name,**k): sel(*obs); bpy.ops.export_scene.gltf(filepath=s.out+name+'.glb',use_selection=True,export_yup=True,export_animations=False,**k)
-        ex([s.ground],'land',export_image_format='NONE'); s.files=['land']
+        ex([s.ground],'land',export_image_format='NONE',**(dict(export_vertex_color='ACTIVE') if s.place.get('walls') else {})); s.files=['land']
         if build: ex(build,'build',export_image_format='NONE',export_vertex_color='ACTIVE'); s.files.append('build')
         if s.models: ex(s.models,'models',export_image_format='WEBP',export_image_quality=80,export_vertex_color='ACTIVE'); s.files.append('models')
         if rk: ex([rk],'rocks',export_image_format='NONE',export_vertex_color='ACTIVE'); s.files.append('rocks')

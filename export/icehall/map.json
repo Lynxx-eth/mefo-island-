@@ -1,0 +1,105 @@
+{
+ "map": "icehall",
+ "title": "The ice hall",
+ "about": "",
+ "inside": "frost",
+ "units": "metres, y is up, z points south",
+ "triangles": 36008,
+ "spawns": {
+  "iceIn": {
+   "x": 0,
+   "y": 0.02,
+   "z": 7.4,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 10.9,
+   "r": 1.9,
+   "label": "Go outside",
+   "to": {
+    "map": "frost",
+    "spawn": "iceGate"
+   }
+  }
+ ],
+ "water": null,
+ "ceiling": 9,
+ "sun": null,
+ "fog": {
+  "color": "#cfe6f6",
+  "near": 60,
+  "far": 300
+ },
+ "sky": {
+  "horizon": [
+   0.86,
+   0.9,
+   0.96
+  ],
+  "middle": [
+   0.36,
+   0.58,
+   0.84
+  ],
+  "top": [
+   0.09,
+   0.28,
+   0.6
+  ]
+ },
+ "rules": null,
+ "tour": [
+  {
+   "from": [
+    0,
+    3,
+    8.6
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "from": [
+    -7.6,
+    3.4,
+    0
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "from": [
+    0,
+    3.8,
+    -7.6
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "from": [
+    7.6,
+    3.4,
+    0
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  }
+ ]
+}

@@ -5,7 +5,7 @@ def H(X,Y):
     m=hill+.5*ss(d,4.4,5.8)*(1-ss(d,6.2,9))+.10*fbm(X/3,Y/3,4)*ss(d,5,8); gor=ss(np.abs(Y-46),17,11); m=m+gor*ss(d,5.6,9.5)*(1-ss(d,20,34))*11*(1+.3*fbm(X/5,Y/5,4))
     lk=np.hypot((X-RD(np.array(-6.))-19)/14,(Y+6)/11); q=ss(lk,1.18,.98); m=m*(1-q)+(-.55)*q; plaza=ss(np.maximum(np.abs(X-RD(np.array(112.))),np.abs(Y-116)),34,23); m=m*(1-plaza)+.35*plaza
     z=base+m; r=np.hypot(X*.9,(Y-46)); sh=ss(Y,-34,-52); z=z*(1-sh)+(-6.5)*sh; e=ss(r,112,128); return z*(1-e)+(-7)*e
-z=Zone('frost',H,264,0,46,481,-8,80); z.land(.36,cut=-7.02)
+z=Zone('frost',H,264,0,46,481,-8,80); z.land(.46,cut=-7.02); z.rough(1.3,scale=.26)
 F=z.F; h=z.h; r=random.Random(9); PX=float(RD(np.array(112.)))
 # the ice road, with a glassy surface
 ys=np.linspace(-36,96,150); V=[];Fc=[];U=[]
@@ -33,8 +33,6 @@ for _ in range(70):
 z.castle(PX,116,h(PX,116)+.02,{'stone':'icestone','trim':'c_f4fbff_4','roof':'roofice','hedge':'c_e9f3fb_9','wood':'wood'})
 z.model('snow_mountain',120,(-62,150,-3),.6,axis='x',solid=False,tex=1024); z.model('snow_mountain',100,(78,120,-4),2.4,axis='x',solid=False,tex=1024)
 A=lambda y:math.atan2(1,float(RD(np.array(y+.5))-RD(np.array(y-.5))))
-for i,(y,o,da,c) in enumerate(((2,-2.0,.25,'#6a2be0'),(9,2.2,.1,'#ff7a1a'),(78,-2.2,.15,'#16b3c9'))): 
-    a=set(D.objects); x=float(RD(np.array(y*1.)))+o; car((x,y,h(float(RD(np.array(y*1.))),y)+.11),A(y)+da,c); z.take('car%d'%i,[q for q in D.objects if q not in a],6500,False,512); q=h(float(RD(np.array(y*1.))),y); F.box('x',x,y,q,4.5,1.9,1.25,A(y)+da,vis=False); z.keepout.append((x,y,3.5))
 # flags along the road
 for y in range(-22,92,12):
     if 27<y<66: continue

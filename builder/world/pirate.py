@@ -6,7 +6,7 @@ def H(X,Y):
     out=out*(1-ss(r/e,84,104))+(-7)*ss(r/e,84,104)
     dx,dy=RB[0]-RA[0],RB[1]-RA[1]; u=np.clip(((X-RA[0])*dx+(Y-RA[1])*dy)/(dx*dx+dy*dy),0,1); d=np.hypot(X-RA[0]-dx*u,Y-RA[1]-dy*u); g=ss(d,5.2,2.6)*(u>0.001); out=out*(1-g)+(3.0+13.4*u)*g
     tp=ss(np.hypot(X+50,Y+2),13,8.5); out=out*(1-tp)+16.4*tp; hut=ss(np.maximum(np.abs(X-20)/6,np.abs(Y+34)/5),1.5,1.1); return out*(1-hut)+3.1*hut
-z=Zone('pirate',H,230,0,-14,461,-8,34); z.land(.38,cut=-7.02)
+z=Zone('pirate',H,230,0,-14,461,-8,34); z.land(.48,cut=-7.02); z.rough(1.4,scale=.26)
 F=z.F; h=z.h; r=random.Random(6)
 # the ship, tied up at the pier with a gap in her side to walk aboard
 SX,SY,SZ=14.2,30.,-3.0; a=set(D.objects); p=ship((SX,SY,SZ),0,1.0); p.rotation_euler=(0,0,0); obs=[o for o in D.objects if o not in a]; sm=[m for m in D.materials if m.name.startswith('sail')]; z.tone['sail']=C('#e9dcc0'); o=z.take('ship',obs,38000,False,1024)
@@ -59,4 +59,16 @@ z.keepout+=[(20,-34,8),(8.7,-13,4),(-3,-30,4),(-22,-52,4),(0,-20,3.5),(-50,-2,9)
 for x,y,k in((-26,-8,2.2),(-24,-14,1.4),(30,-6,2.6),(27,-16,1.5),(26,12,2.4),(-28,10,2.8),(-22,22,1.8),(30,-52,2.0),(6,-60,1.6),(-33,-58,2.4),(-6,-48,1.),(12,-22,.8),(38,30,3.),(-36,34,3.2)): z.rock(x,y,k)
 z.plant('palm',40,(-36,36,-72,-10),1.6,8,3.4,1.0,.5); z.plant('tree',26,(-70,70,-100,20),9,34,4.2,1.,.55)
 z.place['coins']=[[0,-14,None],[-6,-20,None],[8.7,4,1.78],[8.7,20,1.78],[SX,SY+0,SZ+4.75],[SX,SY+9.4,SZ+7.1],[SX,SY-6,SZ+6.3],[20,-33,3.22],[-22,-49.4,None],[-28,-20.8,None],[-47,-5,None],[14,-48,None],[-26,-30,None]]; z.place['kelp']=[[round(x,1),round(y,1),round(h(x,y),2)] for x,y in [(r.uniform(-60,60),r.uniform(14,80)) for _ in range(160)] if h(x,y)<-5]; z.place['ra']=[*RA,*RB]
-z.finish(lm=1024)
+fern=[];vine=[]
+for _ in range(20000):
+    if len(fern)>=260: break
+    x,y=r.uniform(-84,84),r.uniform(-82,34); g=h(x,y)
+    if g<2.9 or z.slope(x,y)>.8 or abs(x-20)<7 and abs(y+34)<7 or math.hypot(x+50,y+2)<10 or np.hypot(*(lambda u:(x-RA[0]-(RB[0]-RA[0])*u,y-RA[1]-(RB[1]-RA[1])*u))(max(0,min(1,((x-RA[0])*(RB[0]-RA[0])+(y-RA[1])*(RB[1]-RA[1]))/((RB[0]-RA[0])**2+(RB[1]-RA[1])**2)))))<3.4 or any(math.hypot(x-m[0],y-m[1])<m[2]*.8 for m in z.keepout) or any(abs(x-q[0])<1 and abs(y-q[1])<1 for q in fern): continue
+    fern.append([round(x,2),round(y,2),round(g-.05,2),round(r.uniform(.8,1.9),2),1])
+for _ in range(20000):
+    if len(vine)>=130: break
+    x,y=r.uniform(-60,60),r.uniform(-84,36); g=h(x,y)
+    if g<9 or z.slope(x,y)<1.7 or math.hypot(x+50,y+2)<9: continue
+    vine.append([round(x,2),round(y,2),round(g+.4,2),round(r.uniform(2.5,7),1),1])
+z.place.update(ferns=fern,vines=vine); print('ferns',len(fern),'vines',len(vine))
+z.finish(lm=2048)

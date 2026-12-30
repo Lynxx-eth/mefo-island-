@@ -4,7 +4,7 @@ def H(X,Y):
     fl=-13.2+1.5*fbm(X/22+3,Y/22,4)+.25*np.sin(X*.9+1.6*np.sin(Y*.35)+2*fbm(X/9,Y/9,2)); rim=ss(np.hypot(X,Y),92,112)*7.5*(1+.5*fbm(X/11,Y/11,4))
     pl=ss(np.hypot(X/1.15,(Y-34)),26,18); fl=fl*(1-pl)+(-12.2)*pl; av=ss(np.abs(X),9,5)*ss(Y,-42,-30)*ss(Y,30,20); fl=fl*(1-av)+(-12.8)*av
     return np.maximum(np.maximum(isl,fl),fl+rim)
-z=Zone('sunken',H,250,0,0,451,-20,8); z.land(.32,cut=-99,keep=lambda x,y,q:np.hypot(x,y)<122)
+z=Zone('sunken',H,250,0,0,451,-20,8); z.land(.38,cut=-99,keep=lambda x,y,q:np.hypot(x,y)<122); z.rough(.9)
 F=z.F; h=z.h
 # temple on a stepped base
 for i in range(3): F.box('white',0,40,-13.2,27-i*1.6,20-i*1.6,1.3+i*.42)

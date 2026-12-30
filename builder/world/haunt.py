@@ -7,7 +7,7 @@ def pdist(X,Y):
 def H(X,Y):
     r=np.hypot(X*1.05,Y-14)/(1+.08*np.sin(np.arctan2(Y-14,X)*3+2)+.05*fbm(X/9,Y/9,3)); b=2.2+.45*fbm(X/7,Y/7,4)+ss(np.abs(X),26,58)*11*(1+.8*fbm(X/14,Y/14,4))+ss(np.hypot(X-2,Y-74),34,17)*11.5; g=ss(pdist(X,Y),6,2.5); yy=np.clip((Y-44)/18,0,1); b=b*(1-g)+(2.3+11.3*yy*yy*(3-2*yy))*g
     mz=ss(np.maximum(np.abs(X+17)/6,np.abs(Y-20)/6.5),1.5,1.1); b=b*(1-mz)+2.5*mz; t=ss(np.hypot(X-2,Y-74),15,12); b=b*(1-t)+13.6*t; sh=ss(r,86,66); return -7+(b+7)*sh
-z=Zone('haunt',H,216,0,16,433,-8,40); z.land(.38,cut=-7.02)
+z=Zone('haunt',H,216,0,16,433,-8,40); z.land(.46,cut=-7.02); z.rough(1.1,scale=.28)
 F=z.F; h=z.h; r=random.Random(12)
 gy=load(find('halloween_graveyard_pack')); bpy.context.view_layer.update(); T={o.name:o for o in gy if o.type=='MESH'}
 for o in gy: o.hide_render=True

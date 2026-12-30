@@ -1,0 +1,105 @@
+{
+ "map": "skyhall",
+ "title": "The sky hall",
+ "about": "",
+ "inside": "cloud",
+ "units": "metres, y is up, z points south",
+ "triangles": 34538,
+ "spawns": {
+  "skyIn": {
+   "x": 0,
+   "y": 0.02,
+   "z": 7.4,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 10.9,
+   "r": 1.9,
+   "label": "Go outside",
+   "to": {
+    "map": "cloud",
+    "spawn": "skyGate"
+   }
+  }
+ ],
+ "water": null,
+ "ceiling": 9,
+ "sun": null,
+ "fog": {
+  "color": "#ffe2c8",
+  "near": 60,
+  "far": 300
+ },
+ "sky": {
+  "horizon": [
+   1,
+   0.8,
+   0.66
+  ],
+  "middle": [
+   0.52,
+   0.62,
+   0.9
+  ],
+  "top": [
+   0.17,
+   0.33,
+   0.74
+  ]
+ },
+ "rules": null,
+ "tour": [
+  {
+   "from": [
+    0,
+    3,
+    8.6
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "from": [
+    -7.6,
+    3.4,
+    0
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "from": [
+    0,
+    3.8,
+    -7.6
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "from": [
+    7.6,
+    3.4,
+    0
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  }
+ ]
+}

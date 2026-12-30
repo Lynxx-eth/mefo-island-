@@ -1,0 +1,352 @@
+{
+ "map": "frost",
+ "title": "Frost Peaks",
+ "about": "Take the ice road through the glacier",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 332727,
+ "spawns": {
+  "frostDock": {
+   "x": -10.944322310789232,
+   "y": 1.599633812904358,
+   "z": 31,
+   "heading": 3.141592653589793
+  },
+  "iceGate": {
+   "x": -5.353246030210162,
+   "y": 3.6419012546539307,
+   "z": -111,
+   "heading": 0
+  }
+ },
+ "doors": [
+  {
+   "x": -13.179642230045385,
+   "y": 1.76,
+   "z": 46,
+   "r": 3,
+   "label": "Set sail",
+   "to": null
+  },
+  {
+   "x": -5.353246030210162,
+   "y": 3.7,
+   "z": -113.4,
+   "r": 2.6,
+   "label": "Enter the ice hall",
+   "to": {
+    "map": "icehall",
+    "spawn": "iceIn"
+   }
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffe6c8"
+ },
+ "fog": {
+  "color": "#c9dcec",
+  "near": 70,
+  "far": 520
+ },
+ "sky": {
+  "horizon": [
+   0.86,
+   0.9,
+   0.96
+  ],
+  "middle": [
+   0.36,
+   0.58,
+   0.84
+  ],
+  "top": [
+   0.09,
+   0.28,
+   0.6
+  ]
+ },
+ "rules": {
+  "name": "Whiteout",
+  "story": "A whiteout is coming over the peaks. Six signal fires lead to the ice castle, and none of them is lit.",
+  "players": "1 to 8, a race or a rescue team",
+  "time": 270,
+  "lives": 3,
+  "medals": [
+   70,
+   120
+  ],
+  "win": "The road is lit. Everyone gets home.",
+  "how": [
+   "The cold drains your warmth all the time.",
+   "Light the signal fires along the ice road. Each one warms you up.",
+   "Stay close to a burning fire to fill your warmth.",
+   "Reach the door of the ice castle."
+  ],
+  "meter": {
+   "name": "Warmth",
+   "secs": 42,
+   "when": "always",
+   "fill": 3,
+   "give": 0.5,
+   "empty": "Frozen",
+   "refill": [
+    {
+     "at": [
+      -7,
+      3.03,
+      28
+     ],
+     "r": 6
+    },
+    {
+     "at": [
+      -1.5,
+      3.29,
+      6
+     ],
+     "r": 6
+    },
+    {
+     "at": [
+      3.8,
+      3.59,
+      -20
+     ],
+     "r": 6
+    },
+    {
+     "at": [
+      2.6,
+      14.27,
+      -46
+     ],
+     "r": 6
+    },
+    {
+     "at": [
+      -5.2,
+      4.3,
+      -72
+     ],
+     "r": 6
+    },
+    {
+     "at": [
+      -13.8,
+      4.76,
+      -96
+     ],
+     "r": 6
+    }
+   ]
+  },
+  "goals": [
+   {
+    "type": "order",
+    "strict": false,
+    "say": "Light the signal fires",
+    "look": "lamp",
+    "color": "#ffa03a",
+    "r": 3.4,
+    "at": [
+     [
+      -7,
+      3.03,
+      28
+     ],
+     [
+      -1.5,
+      3.29,
+      6
+     ],
+     [
+      3.8,
+      3.59,
+      -20
+     ],
+     [
+      2.6,
+      14.27,
+      -46
+     ],
+     [
+      -5.2,
+      4.3,
+      -72
+     ],
+     [
+      -13.8,
+      4.76,
+      -96
+     ]
+    ]
+   },
+   {
+    "type": "reach",
+    "say": "Reach the ice castle door",
+    "at": [
+     -17.7,
+     5.2,
+     -111
+    ],
+    "look": "crown",
+    "color": "#aee6ff",
+    "r": 3.4
+   }
+  ],
+  "hazards": []
+ },
+ "tour": [
+  {
+   "from": [
+    -16,
+    10,
+    62
+   ],
+   "look": [
+    -10,
+    5,
+    20
+   ]
+  },
+  {
+   "from": [
+    -17,
+    10,
+    32
+   ],
+   "look": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "from": [
+    5,
+    11,
+    4
+   ],
+   "look": [
+    8,
+    6,
+    -30
+   ]
+  },
+  {
+   "from": [
+    9,
+    8,
+    -20
+   ],
+   "look": [
+    9,
+    6,
+    -50
+   ]
+  },
+  {
+   "from": [
+    7.6,
+    6.4,
+    -46
+   ],
+   "look": [
+    5,
+    6,
+    -70
+   ]
+  },
+  {
+   "from": [
+    2,
+    11,
+    -74
+   ],
+   "look": [
+    -5,
+    10,
+    -100
+   ]
+  },
+  {
+   "from": [
+    -26,
+    23,
+    -86
+   ],
+   "look": [
+    -5,
+    10,
+    -114
+   ]
+  },
+  {
+   "from": [
+    -32,
+    29,
+    -134
+   ],
+   "look": [
+    -5,
+    10,
+    -112
+   ]
+  },
+  {
+   "from": [
+    24,
+    27,
+    -124
+   ],
+   "look": [
+    -5,
+    8,
+    -112
+   ]
+  },
+  {
+   "from": [
+    42,
+    38,
+    -70
+   ],
+   "look": [
+    0,
+    6,
+    -40
+   ]
+  },
+  {
+   "from": [
+    36,
+    27,
+    -8
+   ],
+   "look": [
+    16,
+    3,
+    6
+   ]
+  },
+  {
+   "from": [
+    10,
+    16,
+    44
+   ],
+   "look": [
+    0,
+    4,
+    0
+   ]
+  }
+ ]
+}

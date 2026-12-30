@@ -1,0 +1,328 @@
+{
+ "map": "volcano",
+ "title": "Volcano Cave",
+ "about": "Where fire and water meet",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 422914,
+ "spawns": {
+  "caveMouth": {
+   "x": -16,
+   "y": 2.59903901492748,
+   "z": 24,
+   "heading": 3.141592653589793
+  },
+  "hiddenRoom": {
+   "x": -20,
+   "y": 16.3,
+   "z": -75,
+   "heading": 3.141592653589793
+  },
+  "crystals": {
+   "x": 44,
+   "y": 1.680056495158747,
+   "z": 6,
+   "heading": 2.356194490192345
+  }
+ },
+ "doors": [
+  {
+   "x": -16,
+   "y": 1.25,
+   "z": 44,
+   "r": 3.4,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 25.5,
+ "sun": null,
+ "fog": {
+  "color": "#3d2734",
+  "near": 34,
+  "far": 210
+ },
+ "sky": {
+  "horizon": [
+   0.7,
+   0.86,
+   0.97
+  ],
+  "middle": [
+   0.24,
+   0.56,
+   0.9
+  ],
+  "top": [
+   0.08,
+   0.3,
+   0.7
+  ]
+ },
+ "rules": {
+  "name": "The Mountain Wakes",
+  "story": "The volcano is waking. Its six fire hearts keep it asleep, and somebody has to carry them out before the lava fills the cave.",
+  "players": "1 to 8, together or against each other",
+  "time": 260,
+  "lives": 3,
+  "medals": [
+   75,
+   120
+  ],
+  "win": "The mountain sleeps again.",
+  "how": [
+   "Take the six fire hearts, from the low ledge up to the high one.",
+   "The lava starts to climb after 15 seconds and does not stop.",
+   "When you have all six, get to the hidden room behind the waterfall.",
+   "Touching lava costs a life."
+  ],
+  "goals": [
+   {
+    "type": "collect",
+    "say": "Take the fire hearts",
+    "look": "egg",
+    "color": "#ff7a2a",
+    "beam": 16,
+    "r": 2.8,
+    "at": [
+     [
+      22.5,
+      6,
+      -14
+     ],
+     [
+      36,
+      6,
+      -14.4
+     ],
+     [
+      8.4,
+      11.5,
+      -34
+     ],
+     [
+      36,
+      11.4,
+      -34
+     ],
+     [
+      31,
+      17.4,
+      -55
+     ],
+     [
+      6,
+      17.4,
+      -56
+     ]
+    ]
+   },
+   {
+    "type": "reach",
+    "say": "Reach the room behind the waterfall",
+    "at": [
+     -20,
+     17.6,
+     -77
+    ],
+    "look": "crown",
+    "color": "#ffd257",
+    "beam": 4,
+    "r": 3.4
+   }
+  ],
+  "hazards": [
+   {
+    "type": "rise",
+    "what": "The lava caught you",
+    "from": 0.4,
+    "to": 15.4,
+    "secs": 215,
+    "after": 15
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    -16,
+    6.6,
+    34
+   ],
+   "look": [
+    -16,
+    5,
+    0
+   ]
+  },
+  {
+   "from": [
+    -19,
+    7.6,
+    7
+   ],
+   "look": [
+    0,
+    9,
+    -40
+   ]
+  },
+  {
+   "from": [
+    -7,
+    7.6,
+    -3
+   ],
+   "look": [
+    12,
+    8,
+    -30
+   ]
+  },
+  {
+   "from": [
+    -31,
+    14,
+    -16
+   ],
+   "look": [
+    14,
+    8,
+    -32
+   ]
+  },
+  {
+   "from": [
+    -20,
+    9,
+    -34
+   ],
+   "look": [
+    -20,
+    12,
+    -62
+   ]
+  },
+  {
+   "from": [
+    -4,
+    20.5,
+    -40
+   ],
+   "look": [
+    22,
+    18,
+    -60
+   ]
+  },
+  {
+   "from": [
+    9,
+    21,
+    -51
+   ],
+   "look": [
+    22,
+    20,
+    -64
+   ]
+  },
+  {
+   "from": [
+    31,
+    20.5,
+    -43
+   ],
+   "look": [
+    14,
+    6,
+    -20
+   ]
+  },
+  {
+   "from": [
+    37,
+    10.5,
+    -21
+   ],
+   "look": [
+    20,
+    5,
+    -12
+   ]
+  },
+  {
+   "from": [
+    39,
+    6.6,
+    -1.5
+   ],
+   "look": [
+    52,
+    4,
+    14
+   ]
+  },
+  {
+   "from": [
+    48,
+    5.4,
+    10
+   ],
+   "look": [
+    60,
+    4,
+    20
+   ]
+  },
+  {
+   "from": [
+    37.4,
+    7.2,
+    -4.4
+   ],
+   "look": [
+    22,
+    6,
+    -16
+   ]
+  },
+  {
+   "from": [
+    10,
+    8,
+    3
+   ],
+   "look": [
+    -14,
+    6,
+    -12
+   ]
+  },
+  {
+   "from": [
+    -13,
+    7.4,
+    -1
+   ],
+   "look": [
+    -16,
+    5,
+    20
+   ]
+  },
+  {
+   "from": [
+    -16,
+    6.4,
+    16
+   ],
+   "look": [
+    -16,
+    4,
+    40
+   ]
+  }
+ ]
+}

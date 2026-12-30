@@ -1,0 +1,312 @@
+{
+ "map": "cloud",
+ "title": "Cloud World",
+ "about": "Follow the white bridges",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 182019,
+ "spawns": {
+  "cloudDock": {
+   "x": 0,
+   "y": 5.968990073484532,
+   "z": 68,
+   "heading": 3.141592653589793
+  },
+  "skyGate": {
+   "x": 0,
+   "y": 14,
+   "z": -39.4,
+   "heading": 0
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 5.3,
+   "z": 82,
+   "r": 2.6,
+   "label": "Set sail",
+   "to": null
+  },
+  {
+   "x": 0,
+   "y": 14,
+   "z": -41.4,
+   "r": 2.6,
+   "label": "Enter the sky hall",
+   "to": {
+    "map": "skyhall",
+    "spawn": "skyIn"
+   }
+  },
+  {
+   "x": 45,
+   "y": 9.6,
+   "z": 15.6,
+   "r": 2.6,
+   "label": "Step through",
+   "to": {
+    "map": "cloud",
+    "spawn": "skyGate"
+   }
+  }
+ ],
+ "water": null,
+ "ceiling": 62,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffdcb0"
+ },
+ "fog": {
+  "color": "#ffd9c2",
+  "near": 120,
+  "far": 700
+ },
+ "sky": {
+  "horizon": [
+   1,
+   0.8,
+   0.66
+  ],
+  "middle": [
+   0.52,
+   0.62,
+   0.9
+  ],
+  "top": [
+   0.17,
+   0.33,
+   0.74
+  ]
+ },
+ "rules": {
+  "name": "Ring of Storms",
+  "story": "A storm lives inside these clouds. Fly its fifteen rings and it will let you wear its crown.",
+  "players": "1 to 8, a race in the air",
+  "time": 240,
+  "lives": 4,
+  "medals": [
+   60,
+   95
+  ],
+  "win": "The storm bows to you.",
+  "how": [
+   "Fly through all fifteen rings in order.",
+   "Lightning looks for you. When a ring of light appears around you, move.",
+   "Land in the courtyard of the sky castle and take the crown.",
+   "Made for gryphons, gliders, wings and the flying camera."
+  ],
+  "goals": [
+   {
+    "type": "gates",
+    "say": "Fly through the storm rings",
+    "r": 5.6,
+    "color": "#9fdcff",
+    "at": [
+     [
+      0,
+      14,
+      38
+     ],
+     [
+      -24,
+      16,
+      40
+     ],
+     [
+      -46,
+      19,
+      16
+     ],
+     [
+      -63,
+      23,
+      -12
+     ],
+     [
+      -46,
+      27,
+      -46
+     ],
+     [
+      -22,
+      32,
+      -78
+     ],
+     [
+      12,
+      35,
+      -90
+     ],
+     [
+      42,
+      31,
+      -70
+     ],
+     [
+      58,
+      25,
+      -36
+     ],
+     [
+      54,
+      20,
+      -2
+     ],
+     [
+      44,
+      16,
+      20
+     ],
+     [
+      24,
+      15,
+      40
+     ],
+     [
+      0,
+      13,
+      62
+     ],
+     [
+      0,
+      17,
+      14
+     ],
+     [
+      0,
+      22,
+      -12
+     ]
+    ]
+   },
+   {
+    "type": "reach",
+    "say": "Land in the courtyard and take the crown",
+    "at": [
+     0,
+     15.5,
+     -32
+    ],
+    "look": "crown",
+    "color": "#ffe08a",
+    "r": 3.4
+   }
+  ],
+  "hazards": [
+   {
+    "type": "strike",
+    "what": "Struck by lightning",
+    "every": 3.6,
+    "r": 4,
+    "warn": 1.5,
+    "spread": 7,
+    "tall": 90,
+    "after": 6,
+    "color": "#bfe4ff"
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    15,
+    104
+   ],
+   "look": [
+    0,
+    11,
+    40
+   ]
+  },
+  {
+   "from": [
+    -28,
+    19,
+    66
+   ],
+   "look": [
+    -46,
+    13,
+    16
+   ]
+  },
+  {
+   "from": [
+    -68,
+    23,
+    30
+   ],
+   "look": [
+    -30,
+    15,
+    -10
+   ]
+  },
+  {
+   "from": [
+    -54,
+    31,
+    -22
+   ],
+   "look": [
+    0,
+    21,
+    -44
+   ]
+  },
+  {
+   "from": [
+    -22,
+    42,
+    -92
+   ],
+   "look": [
+    0,
+    23,
+    -44
+   ]
+  },
+  {
+   "from": [
+    48,
+    40,
+    -72
+   ],
+   "look": [
+    0,
+    21,
+    -44
+   ]
+  },
+  {
+   "from": [
+    72,
+    25,
+    6
+   ],
+   "look": [
+    44,
+    13,
+    18
+   ]
+  },
+  {
+   "from": [
+    30,
+    17,
+    48
+   ],
+   "look": [
+    0,
+    9,
+    62
+   ]
+  }
+ ]
+}

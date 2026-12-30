@@ -1,0 +1,296 @@
+{
+ "map": "castle",
+ "title": "Castle Island",
+ "about": "Waterfalls, a stone bridge and a castle on the cliff",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 404537,
+ "spawns": {
+  "beach": {
+   "x": 7.355020192096991,
+   "y": 2.0997939109802246,
+   "z": 70,
+   "heading": 3.141592653589793
+  },
+  "keepOut": {
+   "x": 0,
+   "y": 15,
+   "z": -100.1,
+   "heading": 0
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 15,
+   "z": -101.4,
+   "r": 2.6,
+   "label": "Enter the castle",
+   "to": {
+    "map": "throne",
+    "spawn": "throneIn"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 2,
+   "z": 74,
+   "r": 4.5,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 120,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffe3bd"
+ },
+ "fog": {
+  "color": "#a9cfd8",
+  "near": 90,
+  "far": 780
+ },
+ "sky": null,
+ "rules": {
+  "name": "Crown Run",
+  "story": "The crown of Castle Island was broken and its jewels were hidden. Whoever brings the island back to life may wear it.",
+  "players": "1 to 8, first to the crown wins",
+  "time": 330,
+  "lives": 3,
+  "medals": [
+   120,
+   190
+  ],
+  "win": "The crown is yours.",
+  "how": [
+   "Find the six jewels hidden across both halves of the island.",
+   "Light the three watchtower beacons on the castle walls, one after another.",
+   "Take the crown at the keep door.",
+   "The rival castles throw stones. A red ring on the ground shows where one lands."
+  ],
+  "goals": [
+   {
+    "type": "collect",
+    "say": "Find the crown jewels",
+    "look": "gem",
+    "at": [
+     [
+      33,
+      12.97,
+      22
+     ],
+     [
+      -36,
+      10.11,
+      30
+     ],
+     [
+      24,
+      5.01,
+      52
+     ],
+     [
+      0,
+      19.13,
+      -34
+     ],
+     [
+      -34,
+      16.09,
+      -84
+     ],
+     [
+      34,
+      16.63,
+      -92
+     ]
+    ],
+    "colors": [
+     "#ff4d6a",
+     "#53b8ff",
+     "#ffd257",
+     "#7dff9a",
+     "#c08bff",
+     "#ff9a4d"
+    ],
+    "color": "#ffd257",
+    "r": 3
+   },
+   {
+    "type": "order",
+    "strict": false,
+    "say": "Light the wall beacons",
+    "look": "lamp",
+    "color": "#ffb03a",
+    "at": [
+     [
+      -18.3,
+      27.8,
+      -88
+     ],
+     [
+      16.95,
+      23,
+      -104
+     ],
+     [
+      -1,
+      23,
+      -121
+     ]
+    ],
+    "r": 3
+   },
+   {
+    "type": "reach",
+    "say": "Take the crown at the keep",
+    "at": [
+     0,
+     16.4,
+     -99.6
+    ],
+    "look": "crown",
+    "color": "#ffd257",
+    "r": 3
+   }
+  ],
+  "hazards": [
+   {
+    "type": "strike",
+    "what": "Hit by a catapult stone",
+    "every": 8,
+    "r": 3.2,
+    "warn": 2,
+    "after": 15,
+    "color": "#ff7a3a"
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    14,
+    112
+   ],
+   "look": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "from": [
+    -38,
+    24,
+    62
+   ],
+   "look": [
+    -8,
+    9,
+    -20
+   ]
+  },
+  {
+   "from": [
+    -26,
+    24,
+    -14
+   ],
+   "look": [
+    -10,
+    10,
+    -62
+   ]
+  },
+  {
+   "from": [
+    16,
+    22,
+    -32
+   ],
+   "look": [
+    0,
+    22,
+    -104
+   ]
+  },
+  {
+   "from": [
+    46,
+    36,
+    -68
+   ],
+   "look": [
+    0,
+    21,
+    -104
+   ]
+  },
+  {
+   "from": [
+    42,
+    42,
+    -134
+   ],
+   "look": [
+    0,
+    18,
+    -104
+   ]
+  },
+  {
+   "from": [
+    -42,
+    44,
+    -134
+   ],
+   "look": [
+    -40,
+    20,
+    -100
+   ]
+  },
+  {
+   "from": [
+    -58,
+    34,
+    -66
+   ],
+   "look": [
+    0,
+    13,
+    -66
+   ]
+  },
+  {
+   "from": [
+    -62,
+    27,
+    12
+   ],
+   "look": [
+    10,
+    7,
+    30
+   ]
+  },
+  {
+   "from": [
+    -32,
+    17,
+    84
+   ],
+   "look": [
+    0,
+    8,
+    40
+   ]
+  }
+ ]
+}

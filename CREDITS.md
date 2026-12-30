@@ -1,6 +1,6 @@
 # Credits
 
-These 3D models are used in the game. Their licence, CC BY 4.0, asks for the credit to stay with the game, so keep this list and the Credits section in the map window.
+These 3D models are used in the game. Their licence, CC BY 4.0, asks for the credit to stay with the game, so keep this list and the Credits section in the list of maps.
 
 - [Medieval Fantasy Bridge with two Watchtowers](https://sketchfab.com/3d-models/medieval-fantasy-bridge-with-two-watchtowers-c206ba27c269418dadd67415900960fa) by [Sereib](https://sketchfab.com/Sereib), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made lighter and relit for the game
 - [Pack of old towers in ruins](https://sketchfab.com/3d-models/pack-of-old-towers-in-ruins-f213359c6cbb4c29bf8880764faa0fb8) by [JB3D](https://sketchfab.com/taz83), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made lighter and relit for the game
@@ -35,7 +35,3 @@ These 3D models are used in the game. Their licence, CC BY 4.0, asks for the cre
 - [three.js](https://threejs.org), MIT licence (`web/lib/LICENSE.txt`)
 - [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh), MIT licence (`web/lib/LICENSE-three-mesh-bvh.txt`)
 - [meshoptimizer](https://github.com/zeux/meshoptimizer) decoder, MIT licence
-
-## Character
-
-The playable character is modelled on MEFO #3216. The NFT artwork belongs to its owners.

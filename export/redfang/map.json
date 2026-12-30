@@ -1,0 +1,217 @@
+{
+ "map": "redfang",
+ "title": "Redfang Keep",
+ "about": "",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 299139,
+ "spawns": {
+  "redfangCamp": {
+   "x": 0,
+   "y": 2.446021318435669,
+   "z": 47,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.76,
+   "z": 74,
+   "r": 4,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffdfb4"
+ },
+ "fog": {
+  "color": "#e8cbb0",
+  "near": 90,
+  "far": 700
+ },
+ "sky": {
+  "horizon": [
+   1,
+   0.8,
+   0.62
+  ],
+  "middle": [
+   0.44,
+   0.6,
+   0.84
+  ],
+  "top": [
+   0.12,
+   0.3,
+   0.62
+  ]
+ },
+ "rules": {
+  "name": "Steal the Fangs",
+  "story": "Three red banners fly inside Redfang Keep. Bring them out and the keep falls without a battle.",
+  "players": "2 teams of 1 to 4, attack and defend",
+  "time": 270,
+  "lives": 3,
+  "medals": [
+   80,
+   130
+  ],
+  "win": "Redfang Keep has fallen.",
+  "how": [
+   "Attackers fetch the three banners from inside the walls, one at a time.",
+   "Carry each one back to the camp by the beach.",
+   "Burning arrows fall where the red rings show. If you are hit, the banner goes back.",
+   "Defenders win if the clock runs out."
+  ],
+  "goals": [
+   {
+    "type": "carry",
+    "say": "Take a banner from the keep",
+    "drop": "Carry it back to the camp",
+    "look": "idol",
+    "color": "#ff4a4a",
+    "r": 3,
+    "from": [
+     [
+      -9,
+      5.5,
+      -23.5
+     ],
+     [
+      9.6,
+      6.3,
+      -23.5
+     ],
+     [
+      0,
+      6.2,
+      -28.8
+     ]
+    ],
+    "to": [
+     0,
+     3.83,
+     44
+    ]
+   }
+  ],
+  "hazards": [
+   {
+    "type": "strike",
+    "what": "Hit by burning arrows",
+    "every": 5,
+    "r": 2.8,
+    "warn": 1.8,
+    "after": 8,
+    "color": "#ff7a2a"
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    11,
+    82
+   ],
+   "look": [
+    0,
+    8,
+    0
+   ]
+  },
+  {
+   "from": [
+    -24,
+    10,
+    46
+   ],
+   "look": [
+    0,
+    7,
+    -4
+   ]
+  },
+  {
+   "from": [
+    -15,
+    11,
+    14
+   ],
+   "look": [
+    0,
+    13,
+    -34
+   ]
+  },
+  {
+   "from": [
+    -32,
+    21,
+    -18
+   ],
+   "look": [
+    0,
+    12,
+    -34
+   ]
+  },
+  {
+   "from": [
+    -24,
+    31,
+    -64
+   ],
+   "look": [
+    0,
+    12,
+    -34
+   ]
+  },
+  {
+   "from": [
+    28,
+    29,
+    -62
+   ],
+   "look": [
+    0,
+    10,
+    -34
+   ]
+  },
+  {
+   "from": [
+    36,
+    21,
+    -8
+   ],
+   "look": [
+    0,
+    10,
+    -30
+   ]
+  },
+  {
+   "from": [
+    18,
+    13,
+    32
+   ],
+   "look": [
+    0,
+    10,
+    -20
+   ]
+  }
+ ]
+}

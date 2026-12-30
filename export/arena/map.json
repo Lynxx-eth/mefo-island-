@@ -1,0 +1,293 @@
+{
+ "map": "arena",
+ "title": "Crown Arena",
+ "about": "Four gates, one crown",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 155191,
+ "spawns": {
+  "arenaDock": {
+   "x": 0,
+   "y": 1.45,
+   "z": 97,
+   "heading": 3.141592653589793
+  },
+  "gateViolet": {
+   "x": 0,
+   "y": 6.560407148343381,
+   "z": 19.4,
+   "heading": 3.141592653589793
+  },
+  "gateRed": {
+   "x": 22.5,
+   "y": 6.582832319183175,
+   "z": 0,
+   "heading": -1.5707963267948966
+  },
+  "gateGold": {
+   "x": 0,
+   "y": 6.68534060504949,
+   "z": -19.4,
+   "heading": 0
+  },
+  "gateTeal": {
+   "x": -22.5,
+   "y": 6.649155923586993,
+   "z": 0,
+   "heading": 1.5707963267948966
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.45,
+   "z": 100,
+   "r": 3,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffd9a0"
+ },
+ "fog": {
+  "color": "#f0cfae",
+  "near": 90,
+  "far": 640
+ },
+ "sky": {
+  "horizon": [
+   1,
+   0.8,
+   0.6
+  ],
+  "middle": [
+   0.52,
+   0.6,
+   0.84
+  ],
+  "top": [
+   0.14,
+   0.26,
+   0.58
+  ]
+ },
+ "rules": {
+  "name": "King of the Crown",
+  "story": "One crown, four gates. The crowd does not care who you are, only how long you can stay on top.",
+  "players": "2 to 16, four teams or all against all",
+  "time": 210,
+  "lives": 4,
+  "medals": [
+   65,
+   100
+  ],
+  "win": "The crowd shouts your name.",
+  "how": [
+   "Start at your gate: violet, red, gold or teal.",
+   "Stand on the dais for 40 seconds in total. Time stops when you step off.",
+   "Two walls of fire sweep the sand and get faster. Go over them or time your run.",
+   "Fire falls on whoever holds the crown. Step out of the ring, then take it back."
+  ],
+  "goals": [
+   {
+    "type": "hold",
+    "say": "Hold the crown",
+    "at": [
+     0,
+     10.4,
+     0
+    ],
+    "r": 4.4,
+    "secs": 40,
+    "away": "pause",
+    "color": "#ffd257",
+    "tall": 8
+   }
+  ],
+  "hazards": [
+   {
+    "type": "sweep",
+    "what": "Burned by the fire wall",
+    "at": [
+     0,
+     7.8,
+     0
+    ],
+    "arms": 2,
+    "len": 25,
+    "inner": 8,
+    "speed": 0.42,
+    "faster": 0.5,
+    "tall": 1.9,
+    "width": 0.8,
+    "after": 5,
+    "color": "#ff6a1c"
+   },
+   {
+    "type": "strike",
+    "what": "Hit by falling fire",
+    "every": 5.5,
+    "r": 3,
+    "warn": 1.9,
+    "spread": 1.5,
+    "tall": 12,
+    "after": 10,
+    "color": "#ff8a3a"
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    19,
+    114
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "from": [
+    0,
+    13.6,
+    74
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ]
+  },
+  {
+   "from": [
+    0,
+    12,
+    46
+   ],
+   "look": [
+    0,
+    9.6,
+    0
+   ]
+  },
+  {
+   "from": [
+    0,
+    11,
+    27
+   ],
+   "look": [
+    0,
+    10,
+    -20
+   ]
+  },
+  {
+   "from": [
+    -8,
+    10.6,
+    15
+   ],
+   "look": [
+    6,
+    9.4,
+    -8
+   ]
+  },
+  {
+   "from": [
+    -17,
+    11,
+    4
+   ],
+   "look": [
+    10,
+    8.6,
+    0
+   ]
+  },
+  {
+   "from": [
+    -14,
+    14,
+    -13
+   ],
+   "look": [
+    0,
+    18,
+    -30
+   ]
+  },
+  {
+   "from": [
+    11,
+    16,
+    -18
+   ],
+   "look": [
+    0,
+    9,
+    0
+   ]
+  },
+  {
+   "from": [
+    23,
+    20,
+    -3
+   ],
+   "look": [
+    0,
+    9,
+    0
+   ]
+  },
+  {
+   "from": [
+    22,
+    33,
+    28
+   ],
+   "look": [
+    0,
+    11,
+    0
+   ]
+  },
+  {
+   "from": [
+    -36,
+    38,
+    32
+   ],
+   "look": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "from": [
+    -74,
+    28,
+    44
+   ],
+   "look": [
+    0,
+    14,
+    0
+   ]
+  }
+ ]
+}

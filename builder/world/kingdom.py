@@ -9,7 +9,7 @@ def H(X,Y):
     b=f+side*hill+ss(Y+5*fbm(X/16+s,Y/16+3,4),66,84)*hill*1.15
     pd=ss(np.maximum(np.abs(X)/27,np.abs(Y-CY)/26),1.16,.96); b=b*(1-pd)+4.2*pd; rd=ss(np.abs(X-3.2*np.sin(Y*.07)*ss(Y,8,-10)),5.5,2.5)*ss(Y,-64,-56)*(1-pd); b=b*(1-rd*.8)+(2.3+1.9*ss(Y,-58,8))*rd*.8
     sh=ss(Y+4*fbm(X/14,Y/14+s,3),-62,-76); b=b*(1-sh)+(-6.5)*sh; r=np.hypot(X*.92,Y-14); e=ss(r,96,112); return b*(1-e)+(-7)*e
-z=Zone(K,H,228,0,14,457,-8,44); z.land(.36,cut=-7.02); F=z.F; h=z.h; r=random.Random(SEED)
+z=Zone(K,H,228,0,14,457,-8,44); z.land(.44,cut=-7.02); z.rough(1.3,scale=.26); F=z.F; h=z.h; r=random.Random(SEED)
 REN=dict(redfang={'cloth':'c_8a1622_8'},dune={'cloth':'c_1f7f86_8','hedge':'c_7d8a3a_9'},black={'cloth':'c_2b4a7a_8','hedge':'c_dfe9f2_9'})[K]
 z.castle(0,CY,4.22,REN); F.G.pop('sign',None)
 # the throne stands before the keep: win it and sit

@@ -1,27 +1,33 @@
 # Changelog
 
-## Done
+## 30 December 2026: maps only, ready to import
 
-### Castle wars
-- Three rival castles: Redfang Keep, Dune Crown and Blackfrost Hold
-- Hire footmen, archers and knights with gold
-- Field battle, battering ram, gate, and a fight with the king
-- Sword combos, block, dodge and bow
-- Won castles rise beside Castle Island, with a bridge and taxes to collect
+### Changed
+- All characters are out of this version: heroes, soldiers, kings, drivers. The version with characters, racing and castle wars is safe on the branch `with-characters`
+- The game is now an explorer. Look round every map by flying, on foot, or on a guided tour
+- Ghosts on Haunted Isle are now wandering lights
 
-### Racing
-- New driving controls with drift and boost
-- 3-lap race on MEFO Island against 5 drivers, with power-ups, jumps, a bridge and a tunnel
-- Gold prizes and 4 buggies
-- Fixed: rivals could get stuck on the last bend and lose about 30 seconds
+### New for the MEFO team
+- An import kit in `web/kit`, tested on five versions of three.js from 0.160 to 0.188
+- Every map as plain `.glb` files with collision and data, in `export`
+- A sample game in `examples` and guides in `docs`
 
-### The world
-- 8 places to walk, swim, ride and fly through
-- MEFO #3216 as the first playable character
+### New maps
+- Serpent Temple: jungle, river ravine, sinkhole, and a pyramid with a stone cobra round it
+- Titan Canyon: a dragon skeleton to walk through, rope bridges in the sky, an oasis
+- Crown Arena: a great arena with four gates and a royal box
+- Redfang Keep, Dune Crown and Blackfrost Hold can now be explored freely
+
+### Better maps
+- Volcano Cave rebuilt: lava falling from ledge to ledge, a blue lake under a waterfall and open sky, rope bridge, vines, a crystal cavern and two hidden treasure rooms
+- Carved rock on the cliffs of Frost Peaks, Pirate Cove, Haunted Isle, Sunken City, MEFO Island and the three keeps
+- Ferns and hanging vines in Pirate Cove, and no more parked cars on the ice road
+
+### Rules
+- Every map has its own rules, with goals, dangers, a time limit and medals. They can be played now in the explorer
+- The rules only need a position, so any character or vehicle can play them
 
 ## Next
-1. Volcano Cave rebuilt with lava ledges, lake, rope bridge and crystal cavern
-2. Fishing and ship battles
-3. Haunted Isle, the sky race and the ice race
-4. Casino players and people everywhere
-5. Opening drone film
+1. MEFO's own characters in the maps
+2. Matches with several players, kept fair by MEFO's server
+3. Fishing, ship battles and races with characters

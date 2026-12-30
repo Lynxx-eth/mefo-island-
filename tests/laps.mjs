@@ -1,4 +1,0 @@
-const run=`(async()=>{const m=mefo;document.getElementById('load').hidden=true;if(!m.race?.state||m.race.state==='off'){await m.travel('raceGate')}await m.enterRace();await new Promise(r=>setTimeout(r,500));document.getElementById('go').click();const R=m.race,N=R.tr.N;R.me.skill=.98;R.me.bias=0;let o='';const P={},ev={};for(const c of R.cars){P[c.name]=c.rel;ev[c.name]=[]}
-for(let i=0;i<60*100&&R.state!=='done';i++){if(R.state==='run'){R.drive(R.me,1/60);const x=R.me.ctl,k=m.key;k.KeyW=x.gas;k.KeyS=x.brake;m.wheel.x=x.steer;k.Space=x.drift;k.ShiftLeft=x.boost}const L=R.cars.map(c=>c.lap);m.step(1/60,0,0);R.cars.forEach((c,j)=>{const d=c.rel-P[c.name];P[c.name]=c.rel;if(c.lap!==L[j]||(Math.abs(d)>6))ev[c.name].push('t'+R.t.toFixed(1)+' d'+d.toFixed(0)+' rel'+c.rel.toFixed(0)+' lap'+L[j]+'>'+c.lap+' o'+c.o.toFixed(0)+' y'+c.p.y.toFixed(0))})}
-return R.cars.map(c=>c.name+' '+c.lap+': '+ev[c.name].join(' | ')).join('\\n')+'\\n--'})()`;
-export default [run,run,run];

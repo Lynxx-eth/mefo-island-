@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEFO World Kit inside a three.js game</title>
+<style>body{margin:0;overflow:hidden;font:500 16px system-ui;color:#fff}canvas{display:block}p{position:fixed;left:16px;top:16px;margin:0;background:#1d1030cc;padding:10px 14px;border-radius:10px;max-width:70vw}select{font:inherit;margin-left:8px}</style>
+</head>
+<body>
+<p><span id="say">Loading</span><select id="pick" aria-label="Map"></select></p>
+<!-- Your game already has three. The kit only asks for two names: "three" and "three-mesh-bvh". -->
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+  "three-mesh-bvh":"../web/lib/three-mesh-bvh.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { MAPS, loadMap, look, Rules } from '../web/kit/index.js';
+
+// ---- 1. your game: renderer, camera, player. Nothing here comes from the kit ----
+const renderer = look(new THREE.WebGLRenderer({ antialias: true })), camera = new THREE.PerspectiveCamera(60, 1, .1, 2200), keys = {}; document.body.append(renderer.domElement);
+const player = new THREE.Mesh(new THREE.CapsuleGeometry(.3, 1, 6, 16).translate(0, .8, 0), new THREE.MeshStandardMaterial({ color: '#f5bb45' })); // put your own character here
+player.castShadow = true; renderer.shadowMap.enabled = true;
+const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; addEventListener('resize', fit); fit();
+addEventListener('keydown', e => { keys[e.code] = 1; }); addEventListener('keyup', e => { keys[e.code] = 0; });
+
+// ---- 2. load a map and stand the player in it ----
+let map, body, game, yaw = 0; const want = new THREE.Vector3(), say = t => { document.getElementById('say').textContent = t; };
+async function open(id) {
+  const old = map; map = null; map = await loadMap(id, { renderer, shadows: true, onProgress: k => say(`${MAPS[id].title} ${Math.round(k * 100)}%`) }); game?.dispose(); old?.dispose();
+  const s = map.spawn(); player.position.set(s.x, s.y, s.z); yaw = s.heading; map.scene.add(player); map.matchLight(player.material); body = map.walker(player.position); // stairs, walls, swimming
+
+  // ---- 3. the rules of the map, played by your player ----
+  if (map.rules) { game = new Rules(map); game.on('*', e => say(`${e.type}: ${e.state.goal || map.rules.name}`)); game.start(); } else { game = null; say(map.info.title); }
+}
+
+// ---- 4. every frame ----
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(Math.max(now - last, 0) / 1000, .05); last = now; if (!map) return;
+  yaw += ((keys.KeyA ? 1 : 0) - (keys.KeyD ? 1 : 0)) * dt * 2.4; const v = ((keys.KeyW ? 1 : 0) - (keys.KeyS ? .6 : 0)) * 6; want.set(Math.sin(yaw) * v, 0, Math.cos(yaw) * v); if (keys.Space && body.canJump()) body.leap();
+  body.move(dt, want); player.rotation.y = yaw;                                                         // moves player.position
+  camera.position.set(player.position.x - Math.sin(yaw) * 5, player.position.y + 2.6, player.position.z - Math.cos(yaw) * 5); map.sphere(camera.position, .4); camera.lookAt(player.position.x, player.position.y + 1.3, player.position.z); camera.updateMatrixWorld();
+  map.update(dt, { camera, position: player.position, body }); game?.update(dt, player.position); map.prepare(camera); renderer.render(map.scene, camera);
+});
+
+const pick = document.getElementById('pick'); for (const m of Object.values(MAPS)) pick.add(new Option(m.title, m.id)); pick.onchange = () => { open(pick.value).catch(e => say(e.message)); pick.blur(); };
+const first = new URLSearchParams(location.search).get('map') || 'castle'; pick.value = first; await open(first); window.example = { open, get map() { return map; }, get game() { return game; }, player, keys, renderer };
+</script>
+</body>
+</html>

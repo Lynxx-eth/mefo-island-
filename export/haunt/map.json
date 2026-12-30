@@ -1,0 +1,298 @@
+{
+ "map": "haunt",
+ "title": "Haunted Isle",
+ "about": "Follow the lights",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 256638,
+ "spawns": {
+  "hauntDock": {
+   "x": 0,
+   "y": 2.300205945968628,
+   "z": 42,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.7,
+   "z": 54,
+   "r": 2.8,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#a9cdf5"
+ },
+ "fog": {
+  "color": "#16303f",
+  "near": 16,
+  "far": 190
+ },
+ "sky": {
+  "horizon": [
+   0.1,
+   0.19,
+   0.27
+  ],
+  "middle": [
+   0.03,
+   0.075,
+   0.15
+  ],
+  "top": [
+   0.008,
+   0.018,
+   0.055
+  ]
+ },
+ "rules": {
+  "name": "Lanterns till Sunrise",
+  "story": "The lights on this island are hungry. Only the eight old lanterns can hold them back until the sun comes up.",
+  "players": "1 to 6, survive together",
+  "time": 360,
+  "lives": 4,
+  "medals": [
+   110,
+   170
+  ],
+  "win": "Sunrise. You made it.",
+  "how": [
+   "Find and light eight lanterns.",
+   "Blue lights wander the graves. If one sees you it hunts you, and it goes through walls.",
+   "They are slower than you. Keep moving and lead them away.",
+   "When all lanterns burn, stay alive for 40 seconds until sunrise."
+  ],
+  "goals": [
+   {
+    "type": "collect",
+    "say": "Light the lanterns",
+    "look": "lamp",
+    "color": "#ffb347",
+    "beam": 14,
+    "r": 2.6,
+    "at": [
+     [
+      0,
+      3.6,
+      30
+     ],
+     [
+      3,
+      3.6,
+      6
+     ],
+     [
+      12,
+      3.42,
+      -8
+     ],
+     [
+      -9,
+      3.38,
+      -2
+     ],
+     [
+      -15.2,
+      3.9,
+      -17
+     ],
+     [
+      16.5,
+      3.49,
+      -31
+     ],
+     [
+      -1,
+      5.03,
+      -48
+     ],
+     [
+      2,
+      14.9,
+      -71
+     ]
+    ]
+   },
+   {
+    "type": "survive",
+    "say": "Stay alive until sunrise",
+    "secs": 40
+   }
+  ],
+  "hazards": [
+   {
+    "type": "hunt",
+    "what": "A light touched you",
+    "speed": 3.3,
+    "sees": 17,
+    "leash": 40,
+    "r": 1.7,
+    "color": "#4fd0ff",
+    "at": [
+     [
+      5,
+      3.56,
+      -2
+     ],
+     [
+      -6,
+      3.53,
+      -14
+     ],
+     [
+      10,
+      3.56,
+      -30
+     ],
+     [
+      -10,
+      3.41,
+      -32
+     ],
+     [
+      2,
+      14.61,
+      -60
+     ],
+     [
+      14,
+      3.54,
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    10,
+    70
+   ],
+   "look": [
+    0,
+    5,
+    20
+   ]
+  },
+  {
+   "from": [
+    9,
+    8,
+    38
+   ],
+   "look": [
+    0,
+    5,
+    0
+   ]
+  },
+  {
+   "from": [
+    -5,
+    8,
+    14
+   ],
+   "look": [
+    0,
+    5,
+    -20
+   ]
+  },
+  {
+   "from": [
+    5,
+    7.6,
+    -8
+   ],
+   "look": [
+    -10,
+    4,
+    -20
+   ]
+  },
+  {
+   "from": [
+    -5,
+    9,
+    -32
+   ],
+   "look": [
+    2,
+    14,
+    -74
+   ]
+  },
+  {
+   "from": [
+    -16,
+    15,
+    -56
+   ],
+   "look": [
+    2,
+    17,
+    -74
+   ]
+  },
+  {
+   "from": [
+    -14,
+    27,
+    -88
+   ],
+   "look": [
+    2,
+    22,
+    -74
+   ]
+  },
+  {
+   "from": [
+    22,
+    31,
+    -84
+   ],
+   "look": [
+    2,
+    14,
+    -60
+   ]
+  },
+  {
+   "from": [
+    28,
+    19,
+    -40
+   ],
+   "look": [
+    0,
+    4,
+    -20
+   ]
+  },
+  {
+   "from": [
+    24,
+    13,
+    12
+   ],
+   "look": [
+    -5,
+    4,
+    0
+   ]
+  }
+ ]
+}

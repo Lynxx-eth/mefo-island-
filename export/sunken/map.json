@@ -1,0 +1,298 @@
+{
+ "map": "sunken",
+ "title": "Sunken City",
+ "about": "Walk off the jetty and dive",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 320830,
+ "spawns": {
+  "sunkenJetty": {
+   "x": 0,
+   "y": 2.1,
+   "z": 69,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.6,
+   "z": 62.5,
+   "r": 2.2,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffe3bd"
+ },
+ "fog": {
+  "color": "#a9cfd8",
+  "near": 90,
+  "far": 780
+ },
+ "sky": null,
+ "rules": {
+  "name": "One Breath",
+  "story": "The sunken city keeps its pearls and its heart. You only get the air you can hold.",
+  "players": "1 to 8, or two teams",
+  "time": 360,
+  "lives": 3,
+  "medals": [
+   120,
+   190
+  ],
+  "win": "The heart of the city is safe on land.",
+  "how": [
+   "Collect eight pearls from the sea bed. Every pearl gives back some air.",
+   "Your air runs down under water. Come up, or stand in the bubbles at the four ruins, to fill it.",
+   "Lift the heart from the temple and carry it up to the jetty.",
+   "Run out of air and you lose a life and drop the heart."
+  ],
+  "meter": {
+   "name": "Air",
+   "secs": 55,
+   "when": "under",
+   "fill": 2,
+   "give": 0.3,
+   "empty": "Out of air",
+   "refill": [
+    {
+     "at": [
+      0,
+      -11.5,
+      16
+     ],
+     "r": 5
+    },
+    {
+     "at": [
+      -19,
+      -8.22,
+      -40
+     ],
+     "r": 5
+    },
+    {
+     "at": [
+      33,
+      -11.7,
+      4
+     ],
+     "r": 5
+    },
+    {
+     "at": [
+      -34,
+      -11.7,
+      34
+     ],
+     "r": 5
+    }
+   ]
+  },
+  "goals": [
+   {
+    "type": "collect",
+    "say": "Collect the pearls",
+    "look": "pearl",
+    "color": "#e8f4ff",
+    "beam": 9,
+    "r": 2.8,
+    "at": [
+     [
+      0,
+      -9,
+      32
+     ],
+     [
+      0,
+      -11.6,
+      0
+     ],
+     [
+      -19,
+      -10.6,
+      -40
+     ],
+     [
+      20,
+      -10.6,
+      -40
+     ],
+     [
+      33,
+      -9,
+      4
+     ],
+     [
+      -52,
+      -11.6,
+      0
+     ],
+     [
+      -34,
+      -10,
+      34
+     ],
+     [
+      34,
+      -9,
+      -52
+     ]
+    ]
+   },
+   {
+    "type": "carry",
+    "say": "Lift the heart from the temple",
+    "drop": "Carry the heart up to the jetty",
+    "look": "egg",
+    "color": "#ff5a7a",
+    "beam": 9,
+    "r": 2.8,
+    "from": [
+     [
+      0,
+      -10,
+      -46.4
+     ]
+    ],
+    "to": [
+     0,
+     -0.2,
+     48.6
+    ]
+   }
+  ],
+  "hazards": []
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    9,
+    100
+   ],
+   "look": [
+    0,
+    1,
+    60
+   ]
+  },
+  {
+   "from": [
+    7,
+    6,
+    66
+   ],
+   "look": [
+    0,
+    -4,
+    40
+   ]
+  },
+  {
+   "from": [
+    4,
+    -2.5,
+    44
+   ],
+   "look": [
+    0,
+    -9,
+    10
+   ]
+  },
+  {
+   "from": [
+    -2.6,
+    -5.4,
+    14
+   ],
+   "look": [
+    0,
+    -8,
+    -40
+   ]
+  },
+  {
+   "from": [
+    -5,
+    -5.4,
+    -3
+   ],
+   "look": [
+    0,
+    -7,
+    -42
+   ]
+  },
+  {
+   "from": [
+    -18,
+    -4.5,
+    -22
+   ],
+   "look": [
+    0,
+    -8,
+    -42
+   ]
+  },
+  {
+   "from": [
+    -31,
+    -4.5,
+    -4
+   ],
+   "look": [
+    -52,
+    -9,
+    0
+   ]
+  },
+  {
+   "from": [
+    -22,
+    -4.5,
+    24
+   ],
+   "look": [
+    0,
+    -10,
+    0
+   ]
+  },
+  {
+   "from": [
+    12,
+    -3.4,
+    34
+   ],
+   "look": [
+    33,
+    -10,
+    4
+   ]
+  },
+  {
+   "from": [
+    24,
+    5,
+    66
+   ],
+   "look": [
+    0,
+    1,
+    58
+   ]
+  }
+ ]
+}

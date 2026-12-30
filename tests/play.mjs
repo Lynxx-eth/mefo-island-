@@ -6,4 +6,4 @@ const [,,out,w,h,file,mob]=process.argv;const c=await b.newContext({viewport:{wi
 await p.route('https://fonts.googleapis.com/**',r=>r.abort());
 await p.goto(`http://localhost:${sv.address().port}/index.html?still${process.env.Q||''}`);await p.waitForFunction('window.ready',null,{timeout:400000});await p.waitForTimeout(700);
 if(await p.evaluate('window.ready')!==1){console.log(await p.evaluate(()=>document.getElementById('msg').textContent));process.exit(1)}const L=(await import(path.resolve(file))).default;let i=0;for(const s of L){try{const r=await p.evaluate(s);if(typeof r==="string")console.log(r)}catch(e){console.log('STEP',i,e.message.slice(0,500))}await p.screenshot({path:`${out}_${i++}.png`})}
-console.log(await p.evaluate(()=>window.mefo?JSON.stringify(mefo.renderer.info.render):document.getElementById('msg').textContent));await b.close();sv.close();
+console.log(await p.evaluate(()=>window.world?JSON.stringify(world.renderer.info.render):document.getElementById('msg').textContent));await b.close();sv.close();

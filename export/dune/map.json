@@ -1,0 +1,244 @@
+{
+ "map": "dune",
+ "title": "Dune Crown",
+ "about": "",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 257498,
+ "spawns": {
+  "duneCamp": {
+   "x": 0,
+   "y": 2.43570613861084,
+   "z": 47,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.76,
+   "z": 74,
+   "r": 4,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffe7ba"
+ },
+ "fog": {
+  "color": "#f0d9b0",
+  "near": 80,
+  "far": 620
+ },
+ "sky": {
+  "horizon": [
+   1,
+   0.88,
+   0.7
+  ],
+  "middle": [
+   0.46,
+   0.68,
+   0.88
+  ],
+  "top": [
+   0.12,
+   0.38,
+   0.72
+  ]
+ },
+ "rules": {
+  "name": "Eye of the Sun",
+  "story": "Six sun stones sleep in the sand. Wake them in the order of the sun, before the sandstorm closes its eye.",
+  "players": "1 to 8, last one standing or first to finish",
+  "time": 210,
+  "lives": 3,
+  "medals": [
+   55,
+   95
+  ],
+  "win": "The sun answers you.",
+  "how": [
+   "Touch the six sun stones in order. The one with the light beam is next.",
+   "Touch a wrong one and you start again from the first.",
+   "The sandstorm closes in from every side. Three seconds in it costs a life.",
+   "Finish at the golden throne."
+  ],
+  "goals": [
+   {
+    "type": "order",
+    "say": "Wake the sun stones in order",
+    "look": "egg",
+    "color": "#ffb52e",
+    "r": 3,
+    "at": [
+     [
+      -22,
+      3.86,
+      40
+     ],
+     [
+      23,
+      4.15,
+      34
+     ],
+     [
+      -24,
+      5.32,
+      4
+     ],
+     [
+      24,
+      5.39,
+      -4
+     ],
+     [
+      -9,
+      5.5,
+      -24
+     ],
+     [
+      9.6,
+      6.3,
+      -23.5
+     ]
+    ]
+   },
+   {
+    "type": "reach",
+    "say": "Touch the golden throne",
+    "at": [
+     0,
+     6.2,
+     -28.8
+    ],
+    "look": "crown",
+    "color": "#ffd257",
+    "r": 3
+   }
+  ],
+  "hazards": [
+   {
+    "type": "circle",
+    "what": "Lost in the sandstorm",
+    "at": [
+     0,
+     13.72,
+     -16
+    ],
+    "from": 96,
+    "to": 19,
+    "secs": 170,
+    "after": 6,
+    "grace": 3,
+    "color": "#e2b26c"
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    11,
+    82
+   ],
+   "look": [
+    0,
+    8,
+    0
+   ]
+  },
+  {
+   "from": [
+    -24,
+    10,
+    46
+   ],
+   "look": [
+    0,
+    7,
+    -4
+   ]
+  },
+  {
+   "from": [
+    -15,
+    11,
+    14
+   ],
+   "look": [
+    0,
+    13,
+    -34
+   ]
+  },
+  {
+   "from": [
+    -32,
+    21,
+    -18
+   ],
+   "look": [
+    0,
+    12,
+    -34
+   ]
+  },
+  {
+   "from": [
+    -24,
+    31,
+    -64
+   ],
+   "look": [
+    0,
+    12,
+    -34
+   ]
+  },
+  {
+   "from": [
+    28,
+    29,
+    -62
+   ],
+   "look": [
+    0,
+    10,
+    -34
+   ]
+  },
+  {
+   "from": [
+    36,
+    21,
+    -8
+   ],
+   "look": [
+    0,
+    10,
+    -30
+   ]
+  },
+  {
+   "from": [
+    18,
+    13,
+    32
+   ],
+   "look": [
+    0,
+    10,
+    -20
+   ]
+  }
+ ]
+}

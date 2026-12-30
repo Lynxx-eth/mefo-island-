@@ -1,7 +1,11 @@
 {
-  "name": "mefo-island",
+  "name": "mefo-world",
   "private": true,
   "type": "module",
-  "scripts": { "start": "npx serve web" },
-  "devDependencies": { "playwright": "*" }
+  "scripts": {
+    "start": "npx serve web",
+    "export": "node tools/export.mjs",
+    "check": "node tests/play.mjs tests/out/m 640 360 tests/check-maps.mjs"
+  },
+  "devDependencies": { "playwright": "*", "three": "^0.186.0" }
 }

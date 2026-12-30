@@ -1,0 +1,230 @@
+{
+ "map": "black",
+ "title": "Blackfrost Hold",
+ "about": "",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 281626,
+ "spawns": {
+  "blackCamp": {
+   "x": 0,
+   "y": 2.43411922454834,
+   "z": 47,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.76,
+   "z": 74,
+   "r": 4,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#dfe6ff"
+ },
+ "fog": {
+  "color": "#a9bace",
+  "near": 60,
+  "far": 420
+ },
+ "sky": {
+  "horizon": [
+   0.66,
+   0.74,
+   0.86
+  ],
+  "middle": [
+   0.3,
+   0.42,
+   0.62
+  ],
+  "top": [
+   0.08,
+   0.16,
+   0.34
+  ]
+ },
+ "rules": {
+  "name": "Hold the Hold",
+  "story": "Blackfrost Hold belongs to whoever can stand in its courtyard. The frost lights do not agree.",
+  "players": "2 to 8, king of the hill",
+  "time": 240,
+  "lives": 4,
+  "medals": [
+   75,
+   120
+  ],
+  "win": "The hold is yours.",
+  "how": [
+   "Get through the gate into the courtyard.",
+   "Stand inside the ring of light for 30 seconds in total.",
+   "Leave the ring and your time slowly drains.",
+   "Frost lights hunt you. Dodge them without losing the ring."
+  ],
+  "goals": [
+   {
+    "type": "reach",
+    "say": "Get to the gate",
+    "at": [
+     0,
+     5.5,
+     -13
+    ],
+    "look": "lamp",
+    "color": "#9fd8ff",
+    "r": 3.6
+   },
+   {
+    "type": "hold",
+    "say": "Hold the courtyard",
+    "at": [
+     0,
+     5.5,
+     -23.4
+    ],
+    "r": 5.4,
+    "secs": 30,
+    "away": "drain",
+    "color": "#9fd8ff",
+    "tall": 9
+   }
+  ],
+  "hazards": [
+   {
+    "type": "hunt",
+    "what": "Frozen by a frost light",
+    "speed": 2.6,
+    "sees": 15,
+    "leash": 24,
+    "r": 1.5,
+    "color": "#9fd8ff",
+    "at": [
+     [
+      -20,
+      5.18,
+      8
+     ],
+     [
+      20,
+      5.06,
+      12
+     ],
+     [
+      -13,
+      5.5,
+      -24
+     ]
+    ]
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    11,
+    82
+   ],
+   "look": [
+    0,
+    8,
+    0
+   ]
+  },
+  {
+   "from": [
+    -24,
+    10,
+    46
+   ],
+   "look": [
+    0,
+    7,
+    -4
+   ]
+  },
+  {
+   "from": [
+    -15,
+    11,
+    14
+   ],
+   "look": [
+    0,
+    13,
+    -34
+   ]
+  },
+  {
+   "from": [
+    -32,
+    21,
+    -18
+   ],
+   "look": [
+    0,
+    12,
+    -34
+   ]
+  },
+  {
+   "from": [
+    -24,
+    33,
+    -64
+   ],
+   "look": [
+    0,
+    12,
+    -34
+   ]
+  },
+  {
+   "from": [
+    28,
+    31,
+    -62
+   ],
+   "look": [
+    0,
+    10,
+    -34
+   ]
+  },
+  {
+   "from": [
+    36,
+    21,
+    -8
+   ],
+   "look": [
+    0,
+    10,
+    -30
+   ]
+  },
+  {
+   "from": [
+    18,
+    13,
+    32
+   ],
+   "look": [
+    0,
+    10,
+    -20
+   ]
+  }
+ ]
+}

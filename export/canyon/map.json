@@ -1,0 +1,325 @@
+{
+ "map": "canyon",
+ "title": "Titan Canyon",
+ "about": "Walk through the bones of a giant dragon",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 310257,
+ "spawns": {
+  "canyonDock": {
+   "x": 0,
+   "y": 1.49,
+   "z": 77,
+   "heading": 3.141592653589793
+  },
+  "skullMouth": {
+   "x": -8.388351773705036,
+   "y": 3.1966814425857115,
+   "z": 53,
+   "heading": 3.141592653589793
+  },
+  "canyonTop": {
+   "x": 33,
+   "y": 28.378341226016776,
+   "z": -72,
+   "heading": 1.5707963267948966
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.5,
+   "z": 88,
+   "r": 3,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffdca4"
+ },
+ "fog": {
+  "color": "#e9c9a4",
+  "near": 90,
+  "far": 640
+ },
+ "sky": {
+  "horizon": [
+   0.98,
+   0.83,
+   0.64
+  ],
+  "middle": [
+   0.38,
+   0.64,
+   0.88
+  ],
+  "top": [
+   0.07,
+   0.3,
+   0.64
+  ]
+ },
+ "rules": {
+  "name": "Last in the Storm",
+  "story": "A wall of sand is closing on the canyon. Five dragon eggs lie among the bones, and only the heart of the skeleton stays calm.",
+  "players": "1 to 20, last one standing",
+  "time": 280,
+  "lives": 3,
+  "medals": [
+   100,
+   150
+  ],
+  "win": "You are the last one in the storm.",
+  "how": [
+   "The storm starts wide and closes in for three minutes. Three seconds inside it costs a life.",
+   "Gather the five dragon eggs, the far ones first.",
+   "Then hold the heart of the skeleton for 20 seconds.",
+   "With more players there is one set of eggs. Whoever holds the heart at the end wins."
+  ],
+  "goals": [
+   {
+    "type": "collect",
+    "say": "Gather the dragon eggs",
+    "look": "egg",
+    "color": "#ff9a3a",
+    "r": 3,
+    "at": [
+     [
+      -4,
+      4.66,
+      -86
+     ],
+     [
+      35.6,
+      29.9,
+      -72
+     ],
+     [
+      -5.4,
+      4.9,
+      26
+     ],
+     [
+      -16.7,
+      17.9,
+      -46
+     ],
+     [
+      -12,
+      4.56,
+      -4
+     ]
+    ]
+   },
+   {
+    "type": "hold",
+    "say": "Hold the heart of the skeleton",
+    "at": [
+     4,
+     5,
+     -16
+    ],
+    "r": 5,
+    "secs": 20,
+    "away": "pause",
+    "color": "#ffb35a",
+    "tall": 10
+   }
+  ],
+  "hazards": [
+   {
+    "type": "circle",
+    "what": "The storm took you",
+    "at": [
+     4,
+     4.76,
+     -16
+    ],
+    "from": 128,
+    "to": 15,
+    "secs": 200,
+    "after": 12,
+    "grace": 3,
+    "color": "#d9945a"
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    14,
+    112
+   ],
+   "look": [
+    0,
+    12,
+    40
+   ]
+  },
+  {
+   "from": [
+    -3,
+    10,
+    66
+   ],
+   "look": [
+    -6,
+    10,
+    30
+   ]
+  },
+  {
+   "from": [
+    -5.4,
+    6.6,
+    48
+   ],
+   "look": [
+    -5.4,
+    7,
+    20
+   ]
+  },
+  {
+   "from": [
+    -5.4,
+    6.2,
+    27
+   ],
+   "look": [
+    0,
+    7,
+    -4
+   ]
+  },
+  {
+   "from": [
+    2,
+    7.2,
+    2
+   ],
+   "look": [
+    4,
+    7,
+    -30
+   ]
+  },
+  {
+   "from": [
+    5,
+    7.4,
+    -24
+   ],
+   "look": [
+    2,
+    8,
+    -60
+   ]
+  },
+  {
+   "from": [
+    1,
+    10,
+    -56
+   ],
+   "look": [
+    -3,
+    9,
+    -110
+   ]
+  },
+  {
+   "from": [
+    -3,
+    9,
+    -90
+   ],
+   "look": [
+    -3,
+    9,
+    -122
+   ]
+  },
+  {
+   "from": [
+    4,
+    25,
+    -100
+   ],
+   "look": [
+    14,
+    26,
+    -60
+   ]
+  },
+  {
+   "from": [
+    30,
+    39,
+    -70
+   ],
+   "look": [
+    -8,
+    12,
+    -20
+   ]
+  },
+  {
+   "from": [
+    -10,
+    37,
+    -40
+   ],
+   "look": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "from": [
+    26,
+    33,
+    0
+   ],
+   "look": [
+    0,
+    8,
+    -4
+   ]
+  },
+  {
+   "from": [
+    2,
+    37,
+    36
+   ],
+   "look": [
+    0,
+    8,
+    -20
+   ]
+  },
+  {
+   "from": [
+    5,
+    33,
+    84
+   ],
+   "look": [
+    0,
+    10,
+    30
+   ]
+  }
+ ]
+}

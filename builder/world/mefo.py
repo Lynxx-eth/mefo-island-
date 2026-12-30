@@ -32,7 +32,7 @@ def H(X,Y):
     for i in range(TN[0]+1,TN[1]): t=np.minimum(t,np.hypot(X-TRK[i,0],Y-TRK[i,1]))
     b=b+ss(np.minimum(t,d),11,17)*ss(t,34,21)*9.5*(1+.3*fbm(X/6,Y/6,4))
     pl=ss(np.maximum(np.abs(X)/40,np.abs(Y+56)/34),1.25,.98); b=b*(1-pl)+2.9*pl; dk=ss(np.abs(X),7,4)*ss(Y,-86,-92); b=b*(1-dk)+2.6*dk; sh=ss(r,126,108); return -7+(b+7)*sh
-z=Zone('mefo',H,360,0,38,641,-8,40); z.land(.24,cut=-7.02); Z0=2.9
+z=Zone('mefo',H,360,0,38,641,-8,40); z.land(.27,cut=-7.02); z.rough(1.1,scale=.28); Z0=2.9
 F=z.F; h=z.h; r=random.Random(14)
 RW=7.4
 def strip(o0,o1,up,m,seg=None):

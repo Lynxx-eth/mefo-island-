@@ -1,0 +1,9 @@
+{
+  "name": "mefo-world-kit",
+  "version": "1.0.0",
+  "description": "The MEFO World maps for three.js games: scenery, collision, water, rules",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js", "./*": "./*" },
+  "peerDependencies": { "three": ">=0.160.0", "three-mesh-bvh": ">=0.7.0" }
+}

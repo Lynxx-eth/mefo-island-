@@ -1,0 +1,85 @@
+{
+ "map": "hall",
+ "title": "The King's Hall",
+ "about": "Where the maps are kept",
+ "inside": "castle",
+ "units": "metres, y is up, z points south",
+ "triangles": 198151,
+ "spawns": {
+  "hallIn": {
+   "x": 3.3,
+   "y": 0.41,
+   "z": -4.6,
+   "heading": -1.5707963267948966
+  }
+ },
+ "doors": [
+  {
+   "x": 7.1,
+   "y": 0.4,
+   "z": -4.7,
+   "r": 1.7,
+   "label": "Throne room",
+   "to": {
+    "map": "throne",
+    "spawn": "throneSide"
+   }
+  }
+ ],
+ "water": null,
+ "ceiling": 9,
+ "sun": null,
+ "fog": null,
+ "sky": null,
+ "rules": null,
+ "tour": [
+  {
+   "from": [
+    3,
+    2.5,
+    -4.4
+   ],
+   "look": [
+    -3,
+    1.8,
+    0
+   ]
+  },
+  {
+   "from": [
+    -3.4,
+    2.6,
+    -5
+   ],
+   "look": [
+    2,
+    1.8,
+    2
+   ]
+  },
+  {
+   "from": [
+    -3.4,
+    2.6,
+    5
+   ],
+   "look": [
+    2,
+    1.8,
+    -2
+   ]
+  },
+  {
+   "from": [
+    3.4,
+    2.6,
+    4.6
+   ],
+   "look": [
+    -2,
+    1.8,
+    -2
+   ]
+  }
+ ]
+}

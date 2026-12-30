@@ -1,0 +1,243 @@
+{
+ "map": "pirate",
+ "title": "Pirate Cove",
+ "about": "The ship is yours to board",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 375949,
+ "spawns": {
+  "pirateBeach": {
+   "x": 0,
+   "y": 2.5059280395507812,
+   "z": 26,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 8.7,
+   "y": 1.78,
+   "z": -39,
+   "r": 2.4,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 90,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffcf94"
+ },
+ "fog": {
+  "color": "#f2c49c",
+  "near": 100,
+  "far": 760
+ },
+ "sky": {
+  "horizon": [
+   1,
+   0.74,
+   0.52
+  ],
+  "middle": [
+   0.45,
+   0.56,
+   0.78
+  ],
+  "top": [
+   0.12,
+   0.26,
+   0.58
+  ]
+ },
+ "rules": {
+  "name": "Dead Man's Map",
+  "story": "Captain Bones tore his map into five pieces. Each piece only shows the way to the next one.",
+  "players": "1 to 8, first crew back wins",
+  "time": 330,
+  "lives": 3,
+  "medals": [
+   90,
+   150
+  ],
+  "win": "The treasure is on board. Raise the anchor.",
+  "how": [
+   "Follow the light to each piece of the map. The next one shows only after you find the last.",
+   "The fifth piece uncovers the treasure on the cliff.",
+   "Carry the treasure to the deck of the ship.",
+   "A ghost ship fires from the fog. Get out of the red rings. If you are hit, you drop the treasure."
+  ],
+  "goals": [
+   {
+    "type": "order",
+    "strict": false,
+    "hidden": true,
+    "say": "Follow the map",
+    "look": "cup",
+    "color": "#ffd257",
+    "r": 3,
+    "at": [
+     [
+      -6,
+      3.5,
+      20
+     ],
+     [
+      -22,
+      4.97,
+      49.4
+     ],
+     [
+      14,
+      4.79,
+      48
+     ],
+     [
+      20,
+      4.32,
+      28
+     ],
+     [
+      -47,
+      17.7,
+      5
+     ]
+    ]
+   },
+   {
+    "type": "carry",
+    "say": "Dig up the treasure",
+    "drop": "Take the treasure to the ship",
+    "look": "idol",
+    "color": "#ffc02e",
+    "r": 3.2,
+    "from": [
+     [
+      -52,
+      17.7,
+      9
+     ]
+    ],
+    "to": [
+     14.2,
+     3.6,
+     -28
+    ]
+   }
+  ],
+  "hazards": [
+   {
+    "type": "strike",
+    "what": "Hit by a cannonball",
+    "every": 6,
+    "r": 3,
+    "warn": 1.9,
+    "after": 10,
+    "color": "#ff6a3a"
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    17,
+    -74
+   ],
+   "look": [
+    10,
+    7,
+    -30
+   ]
+  },
+  {
+   "from": [
+    -16,
+    10,
+    -36
+   ],
+   "look": [
+    14,
+    6,
+    -30
+   ]
+  },
+  {
+   "from": [
+    -8,
+    7,
+    -10
+   ],
+   "look": [
+    10,
+    6,
+    -24
+   ]
+  },
+  {
+   "from": [
+    0,
+    7,
+    12
+   ],
+   "look": [
+    14,
+    8,
+    -30
+   ]
+  },
+  {
+   "from": [
+    22,
+    11,
+    20
+   ],
+   "look": [
+    -20,
+    6,
+    20
+   ]
+  },
+  {
+   "from": [
+    -6,
+    17,
+    46
+   ],
+   "look": [
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "from": [
+    -36,
+    25,
+    14
+   ],
+   "look": [
+    -10,
+    4,
+    -10
+   ]
+  },
+  {
+   "from": [
+    -30,
+    24,
+    -34
+   ],
+   "look": [
+    14,
+    6,
+    -30
+   ]
+  }
+ ]
+}
