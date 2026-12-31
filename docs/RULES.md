@@ -168,6 +168,28 @@ Blackfrost Hold belongs to whoever can stand in its courtyard. The frost lights 
 
 Players: 2 to 8, king of the hill. Time: 4:00. Lives: 4. Gold under 1:15, silver under 2:00.
 
+## Legion: The Empty Army
+
+The Legion swore to guard this place for ever. The men are gone. The armour stayed. Three seals keep it standing still, and you need all three.
+
+1. Find the three seals: in the crypt, in the open cell of the prison and by the old portal.
+2. Stand in the green ring under the broken roof for 15 seconds while the seals burn.
+3. Take the crown from the dragon behind the throne.
+4. Carry it back to the pier. Red eyes hunt anyone who walks in the dark, so keep moving.
+
+Players: 1 to 6, a party in the dark. Time: 7:00. Lives: 4. Gold under 2:30, silver under 3:50.
+
+## Blossom Valley: The Last Petal
+
+Every spring the valley waits for one bell. This year the lanterns went out, and the blossom is already falling.
+
+1. Light the five lanterns: at the red gates, the lake pavilion, the tea house and twice on the steps.
+2. Climb to the pagoda and ring the great bell.
+3. Take the first flame of spring from the pagoda.
+4. Carry it down to the tea house before the last petal lands.
+
+Players: 1 to 6, together or one against another. Time: 4:00. Lives: 3. Gold under 1:35, silver under 2:30.
+
 ## How a rule is written
 
 ```js

@@ -4,7 +4,7 @@
  "about": "Where fire and water meet",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 422914,
+ "triangles": 620953,
  "spawns": {
   "caveMouth": {
    "x": -16,

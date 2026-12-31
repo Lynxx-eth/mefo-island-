@@ -1,7 +1,7 @@
 // Runs the example game on several three.js versions and walks around in it.
 //   node tests/versions.mjs folder/with/three-160 folder/with/three-186 ...      MAPS=castle,volcano node tests/versions.mjs ...
 import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
-const root = new URL('..', import.meta.url).pathname, maps = (process.env.MAPS || 'castle,volcano,jungle').split(','), types = { '.js': 'text/javascript', '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json' };
+const root = new URL('..', import.meta.url).pathname, maps = (process.env.MAPS || 'castle,volcano,jungle').split(','), types = { '.js': 'text/javascript', '.html': 'text/html', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const sv = http.createServer((q, s) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }).listen(0);
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let bad = 0;
 for (const dir of process.argv.slice(2)) { const v = JSON.parse(fs.readFileSync(dir + '/package.json')).version, p = await b.newPage({ viewport: { width: 640, height: 360 } }), notes = new Set(); p.on('pageerror', e => notes.add('ERR ' + e.message)); p.on('console', m => { if (/error|warn/.test(m.type()) && !/GPU stall|404|favicon/.test(m.text())) notes.add(m.type() + ' ' + m.text().slice(0, 260)); });

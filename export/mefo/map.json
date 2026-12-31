@@ -4,7 +4,7 @@
  "about": "Race track, grandstand and casino",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 412940,
+ "triangles": 771848,
  "spawns": {
   "mefoDock": {
    "x": 0,

@@ -1,0 +1,312 @@
+{
+ "map": "bloom",
+ "title": "Blossom Valley",
+ "about": "A lake garden under the mountains",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 1060931,
+ "spawns": {
+  "bloomPier": {
+   "x": 0,
+   "y": 2.0964980125427246,
+   "z": 73,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 1.5,
+   "z": 87,
+   "r": 3.4,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 84,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#ffe2c0"
+ },
+ "fog": {
+  "color": "#f3d9d2",
+  "near": 90,
+  "far": 640
+ },
+ "sky": null,
+ "rules": {
+  "name": "The Last Petal",
+  "story": "Every spring the valley waits for one bell. This year the lanterns went out, and the blossom is already falling.",
+  "players": "1 to 6, together or one against another",
+  "time": 240,
+  "lives": 3,
+  "medals": [
+   95,
+   150
+  ],
+  "win": "The bell rings and the whole valley answers.",
+  "how": [
+   "Light the five lanterns: at the red gates, the lake pavilion, the tea house and twice on the steps.",
+   "Climb to the pagoda and ring the great bell.",
+   "Take the first flame of spring from the pagoda.",
+   "Carry it down to the tea house before the last petal lands."
+  ],
+  "goals": [
+   {
+    "type": "collect",
+    "say": "Light the lanterns",
+    "look": "lamp",
+    "color": "#ffb469",
+    "beam": 10,
+    "r": 2.8,
+    "at": [
+     [
+      0,
+      3.24,
+      62
+     ],
+     [
+      0,
+      3.2,
+      -2.2
+     ],
+     [
+      -23.5,
+      4.4,
+      24
+     ],
+     [
+      -13,
+      8.4,
+      -50
+     ],
+     [
+      6,
+      17,
+      -61.6
+     ]
+    ]
+   },
+   {
+    "type": "reach",
+    "say": "Ring the great bell",
+    "at": [
+     0,
+     25.2,
+     -75.4
+    ],
+    "look": "crown",
+    "color": "#ffd257",
+    "r": 3.2
+   },
+   {
+    "type": "carry",
+    "say": "Take the first flame",
+    "drop": "Carry it to the tea house",
+    "look": "lamp",
+    "color": "#ff9ab8",
+    "r": 3,
+    "from": [
+     [
+      0,
+      25.2,
+      -75.4
+     ]
+    ],
+    "to": [
+     -23,
+     4.2,
+     24
+    ]
+   }
+  ],
+  "hazards": []
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    7,
+    96
+   ],
+   "look": [
+    0,
+    5,
+    40
+   ]
+  },
+  {
+   "from": [
+    -2.2,
+    5,
+    72
+   ],
+   "look": [
+    0,
+    4,
+    40
+   ]
+  },
+  {
+   "from": [
+    2.6,
+    7.6,
+    60
+   ],
+   "look": [
+    -2,
+    4,
+    20
+   ]
+  },
+  {
+   "from": [
+    13,
+    7.4,
+    34
+   ],
+   "look": [
+    0,
+    4,
+    -2
+   ]
+  },
+  {
+   "from": [
+    15,
+    5,
+    8
+   ],
+   "look": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "from": [
+    24,
+    7,
+    -18
+   ],
+   "look": [
+    26,
+    7,
+    -46
+   ]
+  },
+  {
+   "from": [
+    12,
+    8,
+    -30
+   ],
+   "look": [
+    4,
+    15,
+    -60
+   ]
+  },
+  {
+   "from": [
+    -24,
+    15,
+    -40
+   ],
+   "look": [
+    0,
+    26,
+    -80
+   ]
+  },
+  {
+   "from": [
+    -28,
+    26,
+    -62
+   ],
+   "look": [
+    0,
+    32,
+    -82
+   ]
+  },
+  {
+   "from": [
+    -14,
+    42,
+    -98
+   ],
+   "look": [
+    0,
+    34,
+    -82
+   ]
+  },
+  {
+   "from": [
+    22,
+    48,
+    -96
+   ],
+   "look": [
+    0,
+    24,
+    -60
+   ]
+  },
+  {
+   "from": [
+    34,
+    40,
+    -66
+   ],
+   "look": [
+    0,
+    8,
+    -20
+   ]
+  },
+  {
+   "from": [
+    40,
+    24,
+    -20
+   ],
+   "look": [
+    -10,
+    3,
+    10
+   ]
+  },
+  {
+   "from": [
+    52,
+    14,
+    32
+   ],
+   "look": [
+    40,
+    5,
+    46
+   ]
+  },
+  {
+   "from": [
+    22,
+    9,
+    62
+   ],
+   "look": [
+    10,
+    3,
+    30
+   ]
+  }
+ ]
+}

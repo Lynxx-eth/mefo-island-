@@ -1,6 +1,6 @@
 # MEFO World
 
-14 maps and 5 interiors for MEFO Island, made to be imported. There are no characters in here: you fly, walk or take a guided tour, and try the rules of each map.
+16 maps and 5 interiors for MEFO Island, made to be imported, with real photographed skies, scanned ground and rock, and trees with real leaves. There are no characters in here: you fly, walk or take a guided tour, play the rules of each map, win coins and spend them in the showroom on every island.
 
 ![All the maps](docs/maps.jpg)
 
@@ -17,15 +17,20 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. To put it online, host the `web` folder on any static host. On Vercel, set the root directory to `web`.
 
-| | Laptop | Phone |
-|---|---|---|
-| Move and look | WASD or arrows, drag to look | Left stick, drag to look |
-| Up and down | E and Q | Up and Down buttons |
-| Faster | Shift | Fast button |
-| Fly, walk, tour | 1, 2, 3 | Buttons at the top |
-| Jump | Space, when walking | Jump button |
-| Doors, maps, rules | F, M, R | Buttons on screen |
-| Clean picture for recording | H | Corner button at the top right |
+| | Laptop | Phone | Game controller |
+|---|---|---|---|
+| Move | WASD or arrows | Put your left thumb down anywhere on the left | Left stick |
+| Look | Drag, or press L for mouse look | Drag with your right thumb | Right stick |
+| Go somewhere | Click the place | Tap the place | |
+| Faster | Shift | Push the stick right out, or the Fast button | Press the left stick |
+| Up and down, jump | E and Q, Space | Up, Down and Jump buttons | A and B |
+| Use a door, take or buy a thing | F, or click it | The gold button, or tap it | X |
+| Your things | B | Bag button | View |
+| Fly, walk, tour | 1, 2, 3 | Buttons at the top | Y |
+| Maps, rules | M, R | Buttons on screen | Menu |
+| Clean picture for recording | H | Corner button | |
+
+Look speed, left-handed controls, a steady camera and picture quality are in Settings.
 
 ## Maps
 
@@ -45,6 +50,8 @@ Then open http://localhost:8000. To put it online, host the `web` folder on any 
 | Redfang Keep | Steal the Fangs |
 | Dune Crown | Eye of the Sun |
 | Blackfrost Hold | Hold the Hold |
+| Legion (new) | The Empty Army |
+| Blossom Valley (new) | The Last Petal |
 
 [docs/RULES.md](docs/RULES.md) has every rule in full.
 
@@ -59,7 +66,7 @@ Then open http://localhost:8000. To put it online, host the `web` folder on any 
 | `docs` | Import guide, rules, pictures |
 | `tools` | Makes the files in `export` |
 | `tests` | Robots that check every map |
-| `builder` | Python scripts that shape the maps |
+| `builder` | Scripts that shape the maps, lay the castle walls and grow the trees |
 
 ## Characters
 

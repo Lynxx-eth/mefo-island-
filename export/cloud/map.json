@@ -4,7 +4,7 @@
  "about": "Follow the white bridges",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 182019,
+ "triangles": 284123,
  "spawns": {
   "cloudDock": {
    "x": 0,

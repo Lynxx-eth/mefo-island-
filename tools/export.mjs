@@ -1,7 +1,7 @@
 // Makes the plain files in /export from the maps in /web/kit.   node tools/export.mjs [map ...]
 // THREE_DIR can point at any three.js folder; it uses node_modules/three when left out.
 import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
-const root = new URL('..', import.meta.url).pathname, three = process.env.THREE_DIR || path.join(root, 'node_modules/three'), types = { '.js': 'text/javascript', '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json' };
+const root = new URL('..', import.meta.url).pathname, three = process.env.THREE_DIR || path.join(root, 'node_modules/three'), types = { '.js': 'text/javascript', '.html': 'text/html', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 if (!fs.existsSync(three + '/build/three.module.js')) { console.log('three.js not found. Run npm install first, or set THREE_DIR.'); process.exit(1); }
 const sv = http.createServer((q, s) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(root, u); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }).listen(0);
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), url = `http://localhost:${sv.address().port}/tools/export.html`, all = process.argv.slice(2);

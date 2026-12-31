@@ -1,5 +1,29 @@
 # Changelog
 
+## 31 December 2026: the realism update
+
+### Every map looks new
+- Photographed skies light the scene, show in the water, and are what far-off things fade into
+- Ground, rock, sand, snow and paths come from scans of real ones, with real bumps
+- Trees have real branches, bark and leaves. Palms have separate leaflets. Snow lies on the pines in the cold maps
+- Grass has thin blades up close and full tufts behind, with seed heads and small flowers
+- Castle walls and slate roofs are laid stone by stone from scans of rock
+- Sea, underwater light, kelp, waterfalls, lake ice, tarmac and far mountains are new
+- A camera finish for computers and strong phones: soft shade, glow, sun rays, film-like colour
+
+### New worlds
+- Legion: a dead island with a black fortress, a ravine of soulfire, a hall of empty armour, a crypt, a prison and a dragon's vault
+- Blossom Valley: a lake garden with cherry trees, maples, bamboo, red bridges, a tea house and a five-storey pagoda
+
+### New to do
+- A walk-in showroom on every island with 20 things to win coins for. What you pick is in your hand, beside you, or behind you
+- Winning a game pays coins: gold 300, silver 200, bronze 120
+
+### Easier to move
+- The stick comes to your thumb. Push it right out to run
+- Tap or click a place to go there
+- Mouse look, game controllers, and a Settings panel with look speed, left-handed controls, steady camera and picture quality
+
 ## 30 December 2026: maps only, ready to import
 
 ### Changed

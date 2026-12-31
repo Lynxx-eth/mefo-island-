@@ -30,7 +30,17 @@ These 3D models are used in the game. Their licence, CC BY 4.0, asks for the cre
 - [Slot Machine](https://sketchfab.com/3d-models/slot-machine-a0804f3975964221b9332af15f0beda5) by [carlin.chu](https://sketchfab.com/carlin.chu), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made lighter and relit for the game
 - [Low Poly Spinning Wheel](https://sketchfab.com/3d-models/low-poly-spinning-wheel-0798373d98b8424886d50bebda9a0dd0) by [Burak Özcan](https://sketchfab.com/ozcanburak8), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made lighter and relit for the game
 
+## Photographed skies and scanned materials
+
+These are free to use without a credit (CC0). They are listed so everyone knows where they came from.
+
+- Skies from [Poly Haven](https://polyhaven.com): Table Mountain 2, Harties Cliff View, Winter Lake 01, The Sky Is On Fire, Umhlanga Sunrise, Evening Road 01, Blouberg Sunrise 2
+- Ground, rock, bark, wood and snow from [ambientCG](https://ambientcg.com) (Ground037, Rock023, Rocks07, Snow003, WoodFloor041 and others) and [Poly Haven](https://polyhaven.com) (Forest Ground 03, Mossy Rock, Rock 05, Sandstone Cracks, Aerial Grass Rock, Brown Planks 04)
+- Castle walls and roof slates were laid stone by stone from those rock scans by `builder/photo/wall.py`
+
 ## Code libraries
+
+- [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck, MIT licence: grew the branches of the trees, and its leaf and bark pictures are used on them
 
 - [three.js](https://threejs.org), MIT licence (`web/lib/LICENSE.txt`)
 - [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh), MIT licence (`web/lib/LICENSE-three-mesh-bvh.txt`)

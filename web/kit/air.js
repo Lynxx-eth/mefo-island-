@@ -20,6 +20,8 @@ export const AIRS = {
   redfang: { sky: 'dusk', gain: 1.0, tint: [1.03, 1, .96], thick: .0019, drop: 30, warm: [1, .78, .50], glow: .40 },
   dune: { sky: 'clear', gain: 1.0, tint: [1.04, 1, .95], thick: .0024, drop: 24, warm: [1, .80, .54], glow: .45, dust: [.86, .68, .46], dustK: .50 },
   black: { sky: 'grey', gain: .85, tint: [.92, 1, 1.10], thick: .0050, drop: 30, warm: [1, .88, .74], glow: .25 },
+  bloom: { sky: 'morning', gain: 1.35, tint: [1.08, 1, .92], thick: .0036, drop: 15, warm: [1, .80, .60], glow: .50 },
+  legion: { sky: 'grey', gain: .050, tint: [.80, .95, 1.10], thick: .0105, drop: 16, warm: [.45, .75, .85], glow: .05, stars: 0, moon: 1 },
 };
 export const airOf = id => ({ gain: 1, tint: [1, 1, 1], thick: .0016, drop: 30, warm: [1, .82, .58], glow: .3, dust: [1, 1, 1], dustK: 0, stars: 0, moon: 0, sky: 'dusk', ...(AIRS[id] || {}) });
 // code for any shader: skyCol(direction, sun) and airTo(colour, place). Needs the uniform skyT

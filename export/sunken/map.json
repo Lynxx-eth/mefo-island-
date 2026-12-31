@@ -4,7 +4,7 @@
  "about": "Walk off the jetty and dive",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 320830,
+ "triangles": 509980,
  "spawns": {
   "sunkenJetty": {
    "x": 0,

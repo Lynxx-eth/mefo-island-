@@ -38,11 +38,45 @@ function frame(dt) {
   body.move(dt, velocity);                       // velocity is a THREE.Vector3 in metres a second
   map.update(dt, { camera, position: player.position, body });
   map.prepare(camera);                           // water reflection, just before you draw
-  renderer.render(map.scene, camera);
+  renderer.render(map.scene, camera);            // or picture.render(map, camera), see below
 }
 ```
 
 `examples/three-game.html` is a whole small game made this way. Start a web server in this folder and open it.
+
+### The camera finish
+
+For computers and strong phones. It adds soft shade where things meet, glow, sun rays and film-like colour. The maps work without it.
+
+```js
+import { Picture } from './kit/index.js';
+const picture = new Picture(renderer);           // once
+picture.render(map, camera, { time });           // instead of renderer.render
+```
+
+### Shop and showroom
+
+Every island has a showroom you can walk into. It shows everything the player owns, what this island sells, and dark shapes of what is sold elsewhere.
+
+```js
+import { Purse, Gear, ITEMS, makeItem, PRIZE } from './kit/index.js';
+
+const purse = new Purse();                       // coins, things owned, things picked
+map.showroom.attach(purse);                      // after each loadMap
+
+game.on('win', e => purse.earn(PRIZE[e.medal]));
+
+const see = map.showroom.look(camera);           // the thing in front of the player, or null
+if (see && pressed) see.act === 'buy' ? purse.buy(see.id, map.id) : purse.pick(see.id);
+
+const gear = new Gear(purse);                    // shows picked things: in hand, beside you, or as a trail
+gear.update(time, dt, camera, { walking: true, scene: map.scene });
+```
+
+- **Keep it in your own system.** Give your own store: `new Purse({ store: { load: async () => data, save: async data => {} } })`. `data` is `{ coins, owned: ['kingsblade'], worn: { hand: 'kingsblade' } }`. For real safety check every purchase on your server and call `purse.set(answer)`.
+- **Put a thing in a character's hand.** `makeItem('kingsblade')` gives an ordinary `THREE.Group` about one metre tall. Add it to the hand bone.
+- **Add your own things.** Add a line to `ITEMS` in `items.js`: a name, a price, the map that sells it, and a function that builds the model.
+- Coins are game coins. They are won by playing and have no money value. Nothing here touches wallets.
 
 ### If your bundler moves files
 
@@ -59,7 +93,7 @@ With Vite, keep the kit's `.js` files in `src`, copy only the folders `d` and `t
 | Option | Default | What it does |
 |---|---|---|
 | `renderer` | needed | Your `THREE.WebGLRenderer` |
-| `quality` | `'high'` | `'low'` for phones: fewer blades of grass, smaller reflections |
+| `quality` | `'high'` | `'low'` for phones: fewer blades of grass, lighter trees, smaller reflections |
 | `animals` | `true` | Dragon, gryphon, whale, fish and the others |
 | `shadows` | `false` | Live shadow under your characters. Turn on `renderer.shadowMap` as well |
 | `castles` | `true` | On Castle Island, show the three castles beside it |
@@ -80,6 +114,7 @@ With Vite, keep the kit's `.js` files in `src`, copy only the folders `d` and `t
 | `map.allowed(x, z)` | Whether a point is inside the playable area |
 | `map.danger(position)` | A short text when a point is in lava or a long fall |
 | `map.matchLight(material)` | Lights your character the same way as the map |
+| `map.showroom` | The showroom: `attach`, `look`, `spawn`. Empty inside buildings |
 | `map.castle('redfang', false)` | Hides a castle beside Castle Island. Also `'dune'` and `'black'` |
 | `map.dispose()` | Frees memory when you leave |
 
@@ -102,7 +137,7 @@ The rules only need a position, so they work for a character, a car or a gryphon
 - One unit is one metre. Up is y, and north is minus z.
 - Maps are made to be their own scene. Do not move or scale `map.scene`. To place a map inside another world, use the plain files.
 - Things you add show in the water if you call `object.layers.enable(1)`.
-- The colours were made for `THREE.NeutralToneMapping`. `look(renderer)` sets that. With another setting the maps look a little different but work the same.
+- The colours were made for `THREE.ACESFilmicToneMapping` at exposure 0.9. `look(renderer)` sets that. With another setting the maps look a little different but work the same.
 - The kit does not touch wallets, NFT login or money.
 
 ## B. Plain files
@@ -126,7 +161,7 @@ world.add(scene);            // this one you can move, turn and scale
 
 In Unity use glTFast, in Unreal the glTF importer, in Godot and Blender drag the file in. The materials are unlit, because the light is painted in.
 
-Water, lava and waterfalls are flat meshes named `sea`, `water` and `lava`. Give them your own moving material.
+Trees are the lighter version, and grass, mist and flames are left out. Water, lava and waterfalls are flat meshes named `sea`, `water` and `lava`. Give them your own moving material.
 
 To make the files again after changing a map: `npm install`, `npx playwright install chromium`, then `node tools/export.mjs` or `node tools/export.mjs volcano`.
 

@@ -4,7 +4,7 @@
  "about": "Follow the lights",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 256638,
+ "triangles": 405614,
  "spawns": {
   "hauntDock": {
    "x": 0,
