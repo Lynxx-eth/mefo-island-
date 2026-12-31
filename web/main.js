@@ -1,6 +1,6 @@
 // The explorer: look round every map with no character. It uses only what kit/index.js offers, the same way MEFO's own game would.
 import * as THREE from 'three';
-import { MAPS, loadMap, look, Rules } from './kit/index.js';
+import { MAPS, loadMap, look, Rules, Picture } from './kit/index.js';
 import { Sound } from './sound.js';
 const $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), { clamp, lerp, smoothstep, damp } = THREE.MathUtils, cls = document.body.classList;
 const fail = e => { console.error(e); $('load').hidden = false; $('load').style.opacity = 1; $('bar').hidden = true; $('msg').textContent = 'The world could not start here. Check your connection, then try again in Chrome or Safari. (' + (e?.message || e) + ')'; window.ready = -1; };
@@ -10,6 +10,7 @@ try {
   const renderer = look(new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' })); let dpr = Math.min(devicePixelRatio || 1, low ? 1.5 : 2); const minDpr = Math.min(.8, dpr); renderer.setPixelRatio(dpr);
   $('c').addEventListener('webglcontextlost', e => { e.preventDefault(); fail(new Error('the graphics memory ran out, please reload')); });
   const camera = new THREE.PerspectiveCamera(55, 1, .08, 2200), snd = new Sound(); camera.rotation.order = 'YXZ';
+  let pic = low || Q.has('plain') ? null : new Picture(renderer);
   const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 66 : 52; camera.updateProjectionMatrix(); for (const m of held) m.resize(h, dpr); };
 
   // ---- state ----
@@ -98,7 +99,7 @@ try {
     camera.updateMatrixWorld(); map.update(dt, { camera, position: mode === 'walk' ? feet : A.copy(camera.position), body: body || undefined }); if (game) { game.update(dt, mode === 'walk' ? A.set(feet.x, feet.y + 1.1, feet.z) : camera.position); if (game) { hud(); pointer(); } }
     if ((tick += dt) > .12) { tick = 0; doors(); cls.toggle('wet', !!body?.swimming); map.sounds?.(camera.position, snd, t); }
   }
-  let cam_y = 0; const draw = () => { frame++; map.prepare(camera); renderer.render(map.scene, camera); };
+  let cam_y = 0; const draw = () => { frame++; map.prepare(camera); if (pic) pic.render(map, camera, { time: t }); else renderer.render(map.scene, camera); };
   addEventListener('resize', size); size();
   window.world = { MAPS, Rules, renderer, camera, go, setMode, step, draw, key, pad, press, pos, feet, play, openRules, openMaps, stopGame, tourAt, say, hide, THREE, get tour() { return tour; }, get map() { return map; }, get mode() { return mode; }, get game() { return game; }, get body() { return body; }, get near() { return near; }, get yaw() { return yaw; }, set yaw(v) { yaw = v; }, set pitch(v) { pitch = v; }, get held() { return held; }, use };
   await go(MAPS[Q.get('at')] ? Q.get('at') : 'castle', undefined, Q.get('mode') || undefined);

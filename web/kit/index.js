@@ -21,7 +21,8 @@ import { kit as shared } from './world.js';
 import { bake, HEROSUN } from './light.js';
 import { BOOK } from './book.js';
 import { Rules } from './rules.js';
-export { Rules, Body };
+import { Picture } from './picture.js';
+export { Rules, Body, Picture };
 export const VERSION = '1.0.0';
 
 const HOME = {
@@ -84,5 +85,5 @@ export async function loadMap(id, { renderer, quality = 'high', animals = true, 
   const map = new WorldMap(id, z, { quality, shadows }); if (id === 'castle' && castles) for (const k of Object.keys({ redfang: 1, dune: 1, black: 1 })) await map.castle(k); onProgress?.(1); return map;
 }
 // the colours were made for these settings; call once if your game does not set its own
-export function look(renderer) { renderer.toneMapping = THREE.NeutralToneMapping ?? THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.outputColorSpace = THREE.SRGBColorSpace; return renderer; }
+export function look(renderer) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9; renderer.outputColorSpace = THREE.SRGBColorSpace; return renderer; }
 export { AT as CASTLES };
