@@ -44,7 +44,7 @@ export function groundMaterial({ T, G, ht, HU, time, cfg, place, low }) {
       if(wG>.004){ scan(map,mapn,P*${K('top')},Px*${K('top')},Py*${K('top')},q_,gc,gn); vec3 f=textureGrad(map,P*${K('top')}*.19+.3,Px*${K('top')}*.19,Py*${K('top')}*.19).rgb; gc*=mix(vec3(1.),f/max(dot(f,vec3(.33)),.02)*(.55+dot(f,vec3(.33))*1.6),.25+.45*farK); gc*=mix(${v(G.tint[0])},${v(G.tint[1])},clamp(big*1.3-.15+(mid-.5)*.4,0.,1.)); }
       if(wS>.004){ scan(sd,sdn,P*${K('sand')},Px*${K('sand')},Py*${K('sand')},q_,sc,sn_); sc*=${v(G.sandTint)}*mix(.90,1.08,mid); }
       if(wP_>.004){ scan(pt,ptn,P*${K('path')},Px*${K('path')},Py*${K('path')},q_,pc,pn); pc*=${v(G.pathTint)}*mix(.86,1.10,big); }
-      if(wR>.004||${cfg.groundCode ? 'true' : 'false'}){ vec3 bw=pow(abs(N0),vec3(6.)); bw/=bw.x+bw.y+bw.z; vec3 w=wP*${K('rock')}; vec3 wx=Wx*${K('rock')},wy=Wy*${K('rock')}; rc=vec3(0.); vec3 a; float qk=smoothstep(.42,.58,texture2D(nn,vec2(wP.x+wP.z,wP.y*1.6)*.028).b*.65+texture2D(nn,vec2(wP.x-wP.z,wP.y)*.11).r*.35); w+=vec3(.37,.61,.13)*step(.5,qk); w.y+=(texture2D(nn,wP.xz*.017).g-.5)*.9;
+      if(wR>.004||${cfg.groundCode ? 'true' : 'false'}){ vec3 bw=pow(abs(N0),vec3(6.)); bw/=bw.x+bw.y+bw.z; vec3 w=wP*${K('rock')}; vec3 wx=Wx*${K('rock')},wy=Wy*${K('rock')}; rc=vec3(0.); vec3 a; float qk=smoothstep(.42,.58,texture2D(nn,vec2(wP.x+wP.z,wP.y*1.6)*.028).b*.65+texture2D(nn,vec2(wP.x-wP.z,wP.y)*.11).r*.35); w+=vec3(.37,.61,.13)*step(.5,qk);
         if(bw.x>.02){ rc+=textureGrad(rk,w.zy,wx.zy,wy.zy).rgb*bw.x; a=textureGrad(rkn,w.zy,wx.zy,wy.zy).rgb; rn+=vec3(a.xy*2.-1.,a.z)*bw.x; rw+=vec3(0.,a.y*2.-1.,a.x*2.-1.)*bw.x; }
         if(bw.z>.02){ rc+=textureGrad(rk,w.xy,wx.xy,wy.xy).rgb*bw.z; a=textureGrad(rkn,w.xy,wx.xy,wy.xy).rgb; rn+=vec3(a.xy*2.-1.,a.z)*bw.z; rw+=vec3(a.x*2.-1.,a.y*2.-1.,0.)*bw.z; }
         if(bw.y>.02){ rc+=textureGrad(rk,w.xz,wx.xz,wy.xz).rgb*bw.y; a=textureGrad(rkn,w.xz,wx.xz,wy.xz).rgb; rn+=vec3(a.xy*2.-1.,a.z)*bw.y; rw+=vec3(a.x*2.-1.,0.,a.y*2.-1.)*bw.y; }
@@ -55,7 +55,7 @@ export function groundMaterial({ T, G, ht, HU, time, cfg, place, low }) {
       gc*=.42+.95*gn.z; sc*=.86+.24*sn_.z; pc*=.70+.52*pn.z; rc*=.66+.60*rn.z;
       vec3 c=gc*hv.x+sc*hv.y+pc*hv.z; vec3 cR=rc; c=c+cR*hv.w; rgh_=mix(.93,.30,wet*hv.y);
       bump_=(vec3(gn.x,0.,gn.y)*.95*hv.x+vec3(sn_.x,0.,sn_.y)*(.75-.45*wet)*hv.y+vec3(pn.x,0.,pn.y)*.9*hv.z)*(1.-.6*farK)+rw*1.15*hv.w*(1.-.35*farK);
-      { float a=texture2D(nn,P*.13+t*.018).r,b=texture2D(nn,P*.12-t*.021+.4).b; float k=pow(max(1.-abs(a-b)*3.2,0.),7.); c+=vec3(.5,.7,.6)*k*smoothstep(0.,-.3,wP.y)*smoothstep(-40.,-1.,wP.y)*mix(.3,.9,smoothstep(-1.5,-4.,wP.y))*${dry}.; }
+      { float a=texture2D(nn,P*.13+t*.018).r,b=texture2D(nn,P*.12-t*.021+.4).b; float k=pow(max(1.-abs(a-b)*3.2,0.),7.); c+=vec3(.5,.7,.6)*k*smoothstep(0.,-.3,wP.y)*smoothstep(-40.,-1.,wP.y)*mix(.2,.45,smoothstep(-1.5,-4.,wP.y))*${dry}.; }
       ${cfg.groundCode || ''}
       diffuseColor.rgb*=c;`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rgh_;').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(bump_,0.)).xyz);');
   });

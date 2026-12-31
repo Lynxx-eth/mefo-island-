@@ -99,7 +99,7 @@ try {
     camera.updateMatrixWorld(); map.update(dt, { camera, position: mode === 'walk' ? feet : A.copy(camera.position), body: body || undefined }); if (game) { game.update(dt, mode === 'walk' ? A.set(feet.x, feet.y + 1.1, feet.z) : camera.position); if (game) { hud(); pointer(); } }
     if ((tick += dt) > .12) { tick = 0; doors(); cls.toggle('wet', !!body?.swimming); map.sounds?.(camera.position, snd, t); }
   }
-  let cam_y = 0; const draw = () => { frame++; map.prepare(camera); if (pic) pic.render(map, camera, { time: t }); else renderer.render(map.scene, camera); };
+  let cam_y = 0; const draw = () => { frame++; map.prepare(camera); if (pic) pic.render(map, camera, { time: t }); else { renderer.toneMappingExposure = .9 * (map.z.cfg?.expo ?? 1); renderer.render(map.scene, camera); } };
   addEventListener('resize', size); size();
   window.world = { MAPS, Rules, renderer, camera, go, setMode, step, draw, key, pad, press, pos, feet, play, openRules, openMaps, stopGame, tourAt, say, hide, THREE, get tour() { return tour; }, get map() { return map; }, get mode() { return mode; }, get game() { return game; }, get body() { return body; }, get near() { return near; }, get yaw() { return yaw; }, set yaw(v) { yaw = v; }, set pitch(v) { pitch = v; }, get held() { return held; }, use };
   await go(MAPS[Q.get('at')] ? Q.get('at') : 'castle', undefined, Q.get('mode') || undefined);

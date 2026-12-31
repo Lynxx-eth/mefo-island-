@@ -15,7 +15,7 @@ export function forest(K, data, list, { snow = 0, tint = {}, trans = 1, wind = 1
   const LIGHT = SKY + `
     uniform vec3 sun,sunC; uniform float skyK;
     vec3 treeLight(vec3 alb,vec3 B,float ao,vec3 V,float leaf,out vec3 thru){ float nl=dot(B,sun); float s=smoothstep(-.15,.95,nl)*mix(.25,1.,ao); vec3 sk=(skyRaw(normalize(B*.5+vec3(0.,1.05,0.)),6.)*.75+${f3([.10, .10, .07])})*skyK; vec3 c=alb*(sunC*s*.95+sk*(ao*.85+.15)); float b=pow(max(dot(-V,sun),0.),3.); thru=alb*${f3([1.5, 1.75, .55])}*sunC*(.16+.95*b)*smoothstep(-.6,.5,nl)*ao*leaf*${trans.toFixed(2)}; return c; }`;
-  const SNOW = snow ? `float sn=smoothstep(.30,.75,vB.y+(n1-.5)*.5)*${snow.toFixed(2)}; c=mix(c,vec3(.86,.91,.98)*(sunC*smoothstep(-.1,.8,dot(vB,sun))*.8+vSk),sn);` : '';
+  const SNOW = snow ? `float snw=smoothstep(.30,.75,vB.y+(n1-.5)*.5)*${snow.toFixed(2)}; c=mix(c,vec3(.86,.91,.98)*(sunC*smoothstep(-.1,.8,dot(vB,sun))*.8+vSk),snw);` : '';
   const U = () => ({ ...K.air, sun: { value: SUN }, sunC: { value: new THREE.Vector3(...K.sunC) }, skyK: { value: K.skyK }, t: time, nn: { value: T.noise } });
   const PLACE = `attribute vec4 a_at; attribute vec4 a_as; uniform float t; varying vec3 vW,vB,vSk,vTint; varying float vAo;
     vec3 put(vec3 p,float bend){ float cs=cos(a_at.w),sn=sin(a_at.w); p.xz=mat2(cs,-sn,sn,cs)*p.xz; p*=a_as.x; float k=clamp(p.y*.07,0.,1.); k*=k*bend*${wind.toFixed(2)}; float g=.6+.4*sin(t*.31+a_at.x*.03); p.x+=(sin(t*.9+a_at.x*.21+a_at.z*.17)*.30+sin(t*2.1+a_at.z)*.07)*k*g; p.z+=cos(t*.75+a_at.z*.23)*.2*k*g; return p+a_at.xyz; }
