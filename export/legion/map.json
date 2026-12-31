@@ -1,0 +1,369 @@
+{
+ "map": "legion",
+ "title": "Legion",
+ "about": "The army is gone. The armour is still on guard",
+ "inside": null,
+ "units": "metres, y is up, z points south",
+ "triangles": 745955,
+ "spawns": {
+  "legionPier": {
+   "x": 0,
+   "y": 1.7858549356460571,
+   "z": 72,
+   "heading": 3.141592653589793
+  },
+  "legionHall": {
+   "x": 0,
+   "y": 14.02,
+   "z": -31,
+   "heading": 3.141592653589793
+  }
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 2.2,
+   "z": 86,
+   "r": 3.4,
+   "label": "Set sail",
+   "to": null
+  }
+ ],
+ "water": 0,
+ "ceiling": 86,
+ "sun": {
+  "towards": [
+   -0.521,
+   0.501,
+   0.691
+  ],
+  "color": "#a9c8ff"
+ },
+ "fog": {
+  "color": "#0d1a1e",
+  "near": 14,
+  "far": 170
+ },
+ "sky": null,
+ "rules": {
+  "name": "The Empty Army",
+  "story": "The Legion swore to guard this place for ever. The men are gone. The armour stayed. Three seals keep it standing still, and you need all three.",
+  "players": "1 to 6, a party in the dark",
+  "time": 420,
+  "lives": 4,
+  "medals": [
+   150,
+   230
+  ],
+  "win": "You walked out of Legion. Nobody does that.",
+  "how": [
+   "Find the three seals: in the crypt, in the open cell of the prison and by the old portal.",
+   "Stand in the green ring under the broken roof for 15 seconds while the seals burn.",
+   "Take the crown from the dragon behind the throne.",
+   "Carry it back to the pier. Red eyes hunt anyone who walks in the dark, so keep moving."
+  ],
+  "goals": [
+   {
+    "type": "collect",
+    "say": "Find the three seals",
+    "look": "idol",
+    "color": "#3dffb0",
+    "beam": 12,
+    "r": 2.6,
+    "at": [
+     [
+      -41,
+      16.4,
+      -40
+     ],
+     [
+      37.6,
+      15.2,
+      -35.6
+     ],
+     [
+      26.5,
+      15.4,
+      -14
+     ]
+    ]
+   },
+   {
+    "type": "hold",
+    "say": "Stand in the ring",
+    "at": [
+     0,
+     14.6,
+     -54
+    ],
+    "r": 3.5,
+    "secs": 15,
+    "away": "pause",
+    "color": "#3dffb0",
+    "tall": 5
+   },
+   {
+    "type": "carry",
+    "say": "Take the crown from the hoard",
+    "drop": "Carry it back to the pier",
+    "look": "crown",
+    "color": "#ffd257",
+    "r": 3.2,
+    "from": [
+     [
+      0,
+      17.6,
+      -99
+     ]
+    ],
+    "to": [
+     0,
+     3.16,
+     72
+    ]
+   }
+  ],
+  "hazards": [
+   {
+    "type": "hunt",
+    "what": "The Legion found you",
+    "speed": 3.5,
+    "sees": 15,
+    "leash": 34,
+    "r": 1.6,
+    "color": "#ff3a2a",
+    "at": [
+     [
+      -24,
+      15.4,
+      -40
+     ],
+     [
+      26,
+      15.4,
+      -40
+     ],
+     [
+      10,
+      15.4,
+      -44
+     ],
+     [
+      -10,
+      15.4,
+      -66
+     ],
+     [
+      22,
+      15.4,
+      -6
+     ],
+     [
+      -6,
+      15.4,
+      -96
+     ],
+     [
+      0,
+      10.82,
+      50
+     ]
+    ]
+   }
+  ]
+ },
+ "tour": [
+  {
+   "from": [
+    0,
+    9,
+    96
+   ],
+   "look": [
+    0,
+    22,
+    20
+   ]
+  },
+  {
+   "from": [
+    -3,
+    7,
+    70
+   ],
+   "look": [
+    0,
+    20,
+    20
+   ]
+  },
+  {
+   "from": [
+    3.5,
+    12,
+    50
+   ],
+   "look": [
+    0,
+    26,
+    6
+   ]
+  },
+  {
+   "from": [
+    0,
+    17.5,
+    36
+   ],
+   "look": [
+    0,
+    24,
+    6
+   ]
+  },
+  {
+   "from": [
+    0,
+    17.2,
+    20
+   ],
+   "look": [
+    0,
+    20,
+    -10
+   ]
+  },
+  {
+   "from": [
+    0,
+    17,
+    4
+   ],
+   "look": [
+    0,
+    18,
+    -20
+   ]
+  },
+  {
+   "from": [
+    7.5,
+    19,
+    -9
+   ],
+   "look": [
+    0,
+    20,
+    -34
+   ]
+  },
+  {
+   "from": [
+    0,
+    17.6,
+    -24
+   ],
+   "look": [
+    0,
+    18,
+    -54
+   ]
+  },
+  {
+   "from": [
+    0,
+    17.2,
+    -40
+   ],
+   "look": [
+    0,
+    19,
+    -70
+   ]
+  },
+  {
+   "from": [
+    -3,
+    18.5,
+    -52
+   ],
+   "look": [
+    0,
+    21,
+    -74
+   ]
+  },
+  {
+   "from": [
+    0,
+    22,
+    -63
+   ],
+   "look": [
+    0,
+    17,
+    -40
+   ]
+  },
+  {
+   "from": [
+    2,
+    38,
+    -54
+   ],
+   "look": [
+    0,
+    24,
+    -90
+   ]
+  },
+  {
+   "from": [
+    24,
+    46,
+    -74
+   ],
+   "look": [
+    0,
+    24,
+    -96
+   ]
+  },
+  {
+   "from": [
+    44,
+    48,
+    -40
+   ],
+   "look": [
+    0,
+    18,
+    -30
+   ]
+  },
+  {
+   "from": [
+    40,
+    40,
+    20
+   ],
+   "look": [
+    0,
+    24,
+    0
+   ]
+  },
+  {
+   "from": [
+    16,
+    30,
+    60
+   ],
+   "look": [
+    0,
+    24,
+    10
+   ]
+  }
+ ]
+}

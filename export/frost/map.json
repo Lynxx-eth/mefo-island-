@@ -4,7 +4,7 @@
  "about": "Take the ice road through the glacier",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 332727,
+ "triangles": 791273,
  "spawns": {
   "frostDock": {
    "x": -10.944322310789232,

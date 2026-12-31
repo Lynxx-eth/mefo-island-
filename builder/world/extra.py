@@ -44,6 +44,6 @@ def hollow(F,m,x0,x1,y0,y1,z0,h,holes=(),**k):
             cx,cy=(a+b)/2,(c+d)/2; full=not any(o[0]<cx<o[1] and o[2]<cy<o[3] for o in holes)
             if full: run=(run[0],d) if run else (c,d)
             if (not full or d==Y[-1]) and run: F.box(m,(a+b)/2,(run[0]+run[1])/2,z0,b-a,run[1]-run[0],h,**k); run=None
-def pile(z,x,y,k,g=None,r=random.Random(9)):
-    F=z.F; g=z.h(x,y) if g is None else g; z.lathe('gold',x,y,[(1.5*k,g-.05),(1.2*k,g+.18*k),(.7*k,g+.5*k),(.25*k,g+.72*k),(.001,g+.76*k)],16,sm=False)
+def pile(z,x,y,k,g=None,r=random.Random(9),m='coins'):
+    F=z.F; g=z.h(x,y) if g is None else g; z.lathe(m,x,y,[(1.5*k,g-.05),(1.2*k,g+.18*k),(.7*k,g+.5*k),(.25*k,g+.72*k),(.001,g+.76*k)],16,sm=False)
     for _ in range(int(40*k)): a,d=r.random()*6.28,(r.random()**.6)*2.1*k; F.tube('gold',x+math.cos(a)*d,y+math.sin(a)*d,g+.72*k*max(0,1-d/(1.45*k))**1.2,.13,.13,.05,10,1,solid=False)

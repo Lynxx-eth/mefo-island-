@@ -4,7 +4,7 @@
  "about": "Four gates, one crown",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 155191,
+ "triangles": 292959,
  "spawns": {
   "arenaDock": {
    "x": 0,

@@ -4,7 +4,7 @@
  "about": "The ship is yours to board",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 375949,
+ "triangles": 782831,
  "spawns": {
   "pirateBeach": {
    "x": 0,

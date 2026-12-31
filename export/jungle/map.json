@@ -4,7 +4,7 @@
  "about": "A lost pyramid guarded by a stone cobra",
  "inside": null,
  "units": "metres, y is up, z points south",
- "triangles": 344999,
+ "triangles": 683833,
  "spawns": {
   "jungleBeach": {
    "x": -1.8,

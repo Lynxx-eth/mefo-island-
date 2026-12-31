@@ -21,8 +21,12 @@ import { kit as shared } from './world.js';
 import { bake, HEROSUN } from './light.js';
 import { BOOK } from './book.js';
 import { Rules } from './rules.js';
-export { Rules, Body };
-export const VERSION = '1.0.0';
+import { Picture } from './picture.js';
+import { Purse, PRIZE } from './purse.js';
+import { ITEMS, makeItem } from './items.js';
+import { Gear } from './shop.js';
+export { Rules, Body, Picture, Purse, PRIZE, ITEMS, makeItem, Gear };
+export const VERSION = '2.0.0';
 
 const HOME = {
   castle: { title: 'Castle Island', line: 'Waterfalls, a stone bridge and a castle on the cliff', bytes: 6.5e6, home: 'beach', build: buildCastle, spots: { beach: [[10 * Math.sin(-64 * .062), null, 70], Math.PI], keepOut: [[0, 15, -100.1], 0] }, doors: [{ x: 0, y: 15, n: -101.4, r: 2.6, label: 'Enter the castle', go: 'throneIn' }, { x: 12.5, y: 2, n: 74, r: 4.5, label: 'Set sail', map: true }] },
@@ -30,7 +34,7 @@ const HOME = {
   hall: { title: "The King's Hall", line: 'Where the maps are kept', bytes: 6.9e6, home: 'hallIn', inside: 'castle', build: buildHall, spots: { hallIn: [[3.3, .41, -4.6], -Math.PI / 2] }, doors: [{ x: 7.1, y: .4, n: -4.7, r: 1.7, label: 'Throne room', go: 'throneSide' }] },
 };
 const INSIDE = { skyhall: 'cloud', casino: 'mefo', icehall: 'frost' }, ALL = { ...HOME, ...PLACES }, where = {}; for (const id in ALL) for (const s in ALL[id].spots) where[s] = id;
-const ORDER = ['castle', 'mefo', 'volcano', 'jungle', 'cloud', 'canyon', 'sunken', 'arena', 'pirate', 'frost', 'haunt', 'redfang', 'dune', 'black', 'throne', 'hall', 'casino', 'skyhall', 'icehall'];
+const ORDER = ['castle', 'mefo', 'volcano', 'jungle', 'cloud', 'canyon', 'sunken', 'arena', 'pirate', 'frost', 'haunt', 'redfang', 'dune', 'black', 'legion', 'bloom', 'throne', 'hall', 'casino', 'skyhall', 'icehall'];
 
 // what every map is, before loading anything: names, start points, doors and rules
 export const MAPS = Object.fromEntries(ORDER.filter(id => ALL[id]).map(id => { const p = ALL[id]; return [id, {
@@ -43,6 +47,7 @@ export const MAPS = Object.fromEntries(ORDER.filter(id => ALL[id]).map(id => { c
 export class WorldMap {
   constructor(id, z, opt) {
     this.z = z; this.id = id; this.info = MAPS[id]; this.scene = z.scene; this.solid = z.solid; this.indoor = !!z.indoor; this.water = z.water; this.rules = this.info.rules; this.time = 0; this.opt = opt; this.low = opt.quality === 'low'; this.p = new THREE.Vector3(); this.a = new THREE.Vector3(); this.b = new THREE.Vector3(); this.c = { point: new THREE.Vector3() }; this.frame = 0; this.stub = { grounded: false, swimming: false, diving: false, wade: 0, vy: 0 };
+    this.showroom = z.showroom || null; if (this.showroom) this.showroom.title = i => MAPS[i]?.title || i;
     if (z.under) this.sea = new Under(z, this.low); z.scene.traverse(o => { if (o.isLight) o.layers.enable(1); }); if (z.sun) z.sun.castShadow = !!opt.shadows; this.ownLevel = !!z.setLevel; this.ceiling = z.indoor ? z.ceil || 9 : z.cfg?.ceil || 90; this.resize();
   }
   // where a named start point is, on the ground: { x, y, z, heading }
@@ -63,8 +68,8 @@ export class WorldMap {
   matchLight(material) { const own = material.onBeforeCompile; material.defines = { ...(material.defines || {}), BAKED_SUN: 1 }; bake(material, { sun: HEROSUN }); const ours = material.onBeforeCompile; material.onBeforeCompile = (s, r) => { ours(s, r); own?.call(material, s, r); }; material.needsUpdate = true; return material; }
   // position: the player (sun and shade, dust and animals follow it). camera: the one you draw with
   update(dt, { camera, position, body } = {}) { this.time += dt; if (position) this.p.copy(position); else if (camera) this.p.copy(camera.position); this.z.update(this.time, dt, this.p, body || this.stub, camera); if (camera) this.sea?.update(this.time, camera); }
-  // water reflection. every: draw it each nth frame on slow phones
-  prepare(camera, every = this.low ? 3 : 1) { this.frame++; if (this.z.reflect && !this.sea?.on && camera.position.y < 70 && (this.frame < 3 || this.frame % every === 0)) this.z.reflect(camera); }
+  // water reflection. every: draw it each nth frame on slow phones. With live shadows it starts one frame later, once their picture exists (three 0.186 warns otherwise)
+  prepare(camera, every = this.low ? 3 : 1) { this.frame++; if (this.z.reflect && !this.sea?.on && !(this.frame < 2 && this.z.sun?.castShadow) && camera.position.y < 70 && (this.frame < 3 || this.frame % every === 0)) this.z.reflect(camera); }
   resize(height = globalThis.innerHeight || 800, ratio = Math.min(globalThis.devicePixelRatio || 1, 2)) { const k = height * ratio / 700; if (this.z.px) this.z.px.value = k; if (this.sea) this.sea.bub.material.uniforms.px.value = k; }
   // the lava or water that some rules raise. null puts it back
   setLevel(y) { this.z.setLevel?.(y); }
@@ -80,9 +85,9 @@ const DOWN = new THREE.Vector3(0, -1, 0);
 // renderer: yours. quality: 'high' or 'low' (phones). animals: dragons, whales, fish. base: address of the kit folder if you moved the d and t folders
 export async function loadMap(id, { renderer, quality = 'high', animals = true, shadows = false, castles = true, base, onProgress } = {}) {
   const p = ALL[id]; if (!p) throw new Error(`No map called "${id}". There are: ${Object.keys(MAPS).join(', ')}`); if (!renderer) throw new Error('loadMap needs your renderer: loadMap(id, { renderer })');
-  if (base) BASE.url = base.endsWith('/') ? base : base + '/'; WILD.on = animals; let got = 0; const z = await p.build(renderer, quality === 'low', n => { got += n; onProgress?.(Math.min(.99, got / p.bytes)); });
+  if (base) BASE.url = base.endsWith('/') ? base : base + '/'; WILD.on = animals; let got = 0; const z = await p.build(renderer, quality === 'low', n => { got += n; const k = got / (p.bytes + 3.5e6); onProgress?.(k < .8 ? k : .8 + .19 * (1 - Math.exp(-(k - .8) * 3))); });
   const map = new WorldMap(id, z, { quality, shadows }); if (id === 'castle' && castles) for (const k of Object.keys({ redfang: 1, dune: 1, black: 1 })) await map.castle(k); onProgress?.(1); return map;
 }
 // the colours were made for these settings; call once if your game does not set its own
-export function look(renderer) { renderer.toneMapping = THREE.NeutralToneMapping ?? THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.outputColorSpace = THREE.SRGBColorSpace; return renderer; }
+export function look(renderer) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9; renderer.outputColorSpace = THREE.SRGBColorSpace; return renderer; }
 export { AT as CASTLES };
